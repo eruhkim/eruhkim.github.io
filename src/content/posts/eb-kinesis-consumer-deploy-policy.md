@@ -1,7 +1,7 @@
 ---
 title: Kinesis 컨슈머를 Immutable로 배포하면 1분 넘게 멈춘다 – Elastic Beanstalk 배포 정책과 KCL 정상 종료
 description: 인스턴스 하나짜리 Elastic Beanstalk 환경에서 KCL 컨슈머를 Immutable로 배포하면, 새 워커가 샤드를 이어받기까지 70~80초 동안 처리가 멈췄다. AllAtOnce로 바꾸고 KCL 정상 종료를 제대로 붙이자, 새 버전이 lease 만료를 기다리지 않고 바로 이어받게 됐다. 관리형 플랫폼 업데이트는 여전히 Immutable로 돈다는 점도 정리했다.
-pubDate: 2026-12-02
+pubDate: 2026-12-04
 tags: [aws, elastic-beanstalk, kinesis, kcl, systemd]
 draft: true
 ---
