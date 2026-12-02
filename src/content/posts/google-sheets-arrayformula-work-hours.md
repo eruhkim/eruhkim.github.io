@@ -5,6 +5,8 @@ pubDate: 2026-12-02
 tags: [google-sheets, spreadsheet, arrayformula, lambda]
 ---
 
+그동안 시트에서 계산이 필요하면 첫 행에 수식을 만들고, 그걸 복사해서 아래 행에 붙여 넣었다. 그런데 이 방식은 데이터가 늘어날 때마다 수식을 다시 복사해 줘야 하고, 수식을 고치면 모든 행에 다시 붙여 넣어야 해서 은근히 귀찮다. `ARRAYFORMULA`를 알고 나서는 이 일이 없어졌다. 찾아보니 새로운 기능도 아니었다. Google 스프레드시트 팀이 [2007년 7월 블로그](https://drive.googleblog.com/2007/07/array-formulas-without-ctrl-shift-enter.html)에서 Ctrl+Shift+Enter 없이 배열 수식을 만드는 방법으로 소개했으니, 20년 가까이 있던 함수를 이제야 알게 된 셈이다.
+
 출퇴근 시간을 Google Sheets에 기록하고 있다. 탭 하나에 1년 치 날짜를 미리 깔아 두고, 날짜마다 출근·퇴근 시각을 채운다. 나머지는 수식이 계산한다.
 
 | 열 | 내용 | 수식 방식 |
