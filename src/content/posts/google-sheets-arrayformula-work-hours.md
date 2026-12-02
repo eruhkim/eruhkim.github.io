@@ -2,7 +2,6 @@
 title: 출퇴근 기록 시트에 ARRAYFORMULA를 쓴 이야기 – 수식 하나로 열 전체를 채우기
 description: Google Sheets로 출퇴근 기록을 관리하면서, 계산하는 열을 모두 ARRAYFORMULA 수식 하나로 채우게 했다. 빈 행 처리, 자정을 넘는 시각, NOW()로 보여 주는 "근무 중" 상태, 행마다 복사한 수식을 바꿀 때 OR가 안 되는 함정, 그리고 같은 일을 MAP과 LAMBDA로 하는 방법까지 정리했다.
 pubDate: 2026-12-02
-draft: true
 tags: [google-sheets, spreadsheet, arrayformula, lambda]
 ---
 
