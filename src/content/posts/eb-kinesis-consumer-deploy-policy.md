@@ -3,7 +3,6 @@ title: Kinesis 컨슈머를 Immutable로 배포하면 1분 넘게 멈춘다 – 
 description: 인스턴스 하나짜리 Elastic Beanstalk 환경에서 KCL 컨슈머를 Immutable로 배포하면, 새 워커가 샤드를 이어받기까지 70~80초 동안 처리가 멈췄다. AllAtOnce로 바꾸고 KCL 정상 종료를 제대로 붙이자, 새 버전이 lease 만료를 기다리지 않고 바로 이어받게 됐다. 관리형 플랫폼 업데이트는 여전히 Immutable로 돈다는 점도 정리했다.
 pubDate: 2026-12-04
 tags: [aws, elastic-beanstalk, kinesis, kcl, systemd]
-draft: true
 ---
 
 Kinesis 스트림을 읽는 컨슈머 앱(Java, KCL 3)을 Elastic Beanstalk(EB)에 올려 두었다. 처리량이 많지 않아 환경마다 인스턴스는 하나다. 배포 정책은 "안전해 보여서" Immutable로 골랐다. 새 인스턴스를 따로 띄워 검사가 통과한 뒤에야 옛 인스턴스를 내리니까, 배포가 잘못돼도 서비스는 그대로일 거라고 생각했다.
