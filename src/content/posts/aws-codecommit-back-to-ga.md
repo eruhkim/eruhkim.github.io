@@ -3,7 +3,6 @@ title: 사라질 줄 알았던 AWS CodeCommit이 다시 정식 서비스가 됐�
 description: 2024년 7월 신규 고객을 막으며 사실상 종료 수순에 들어갔던 AWS CodeCommit이 2025년 11월 다시 정식 서비스(GA)가 됐다. 별도 계정 없이 IAM만으로 쓰고, 요금도 AWS 청구서에 합쳐지고, 소스 코드가 AWS 밖으로 나가지 않는다는 장점은 그대로다. 대신 PR과 CI/CD 연동은 GitHub, GitLab에 비하면 아직 약하다. 돌아온 CodeCommit에 기대하는 점을 정리했다.
 pubDate: 2026-12-07
 tags: [aws, codecommit, git, devops]
-draft: true
 ---
 
 AWS CodeCommit이 서비스를 종료한다는 소식이 있었다. 그런데 다행히 그 방침이 바뀌어서 다시 정식 서비스(GA)가 됐다.
