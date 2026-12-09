@@ -6,6 +6,17 @@ tags: [seo, aeo, geo, aws, cloudfront]
 draft: true
 ---
 
+<!-- 초안 메모 (공개 전에 지울 것)
+- Bing이 제목을 몇 자부터 길다고 보는지는 확인하지 못해 숫자를 쓰지 않았다.
+- 제목을 줄인 뒤 Bing에서 다시 검사해 경고가 사라졌는지는 확인되지 않았다.
+- Rich Results Test 같은 외부 검증기는 돌리지 않았고, 검색 순위나 AI 답변 노출, SNS 미리보기 변화도 확인하지 않았다. 본문에도 그렇게 적었다. 확인한 게 있으면 마치며에 보탤 것.
+- Bing Webmaster Tools는 "등록했다"고만 썼다. Search Console에서 가져왔는지는 추정이라 뺐다.
+- LinkedIn은 "Contact info에 원래 있었다"고만 썼다. 프로필이 실제로 연결돼 있는지 확인.
+- llms.txt 관련 외부 조사 수치(Ahrefs 등)는 검색 결과로만 봐서 뺐다.
+- 함수 테스트 케이스는 비공개 경로 2개를 빼고 9개만 실었다. 그래서 "테스트 11개"라는 숫자는 쓰지 않았다.
+- 참고 링크 중 Google "AI features and your website", OpenAI 크롤러 문서(platform.openai.com/docs/bots), llmstxt.org는 열어서 확인하지 않았다.
+-->
+
 [지난번](/posts/cloudfront-function-www-redirect/)에 eruhkim.net의 www 리다이렉트를 CloudFront Function으로 옮겼다. 이번에는 이 사이트가 검색 엔진과 AI에게 어떻게 보이는지를 점검했다. 요즘은 검색 결과 목록보다 ChatGPT나 Perplexity, Google AI Overview가 내놓는 답변에서 사이트를 만나는 일이 많아졌다. 그래서 SEO만이 아니라 AEO, GEO까지 같이 보기로 했다.
 
 사이트는 S3와 CloudFront로 서빙하는 정적 HTML이고, 페이지는 영어 홈(`/`), 한국어 홈(`/ko/`), 예전 논문 페이지(`/koreanedgewrite/`) 세 개뿐이다. 그래도 하나씩 보니 고칠 게 꽤 있었다.
