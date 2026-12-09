@@ -12,7 +12,7 @@ tags: [lighthouse, accessibility, performance, wcag, css]
 - **blog.eruhkim.net**: Tistory의 일상 블로그
 - **gazua.click**: 암호화폐 시세 사이트 (AdSense 광고가 붙어 있다)
 
-검사하고, 고치고, 배포하고, 다시 검사하는 데까지 2026년 12월 2일 하루가 걸렸다.
+검사하고, 고치고, 배포하고, 다시 검사하는 데까지 주말 하루를 썼다.
 
 ## 검사 방법
 
