@@ -3,6 +3,7 @@ title: 개인 사이트 SEO·AEO·GEO 점검하기 – JSON-LD, OG 카드, 그�
 description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. llms.txt는 CloudFront 로그를 보고 넣지 않기로 했다.
 pubDate: 2026-12-09
 tags: [seo, aeo, geo, aws, cloudfront]
+draft: true
 ---
 
 [지난번](/posts/cloudfront-function-www-redirect/)에 eruhkim.net의 www 리다이렉트를 CloudFront Function으로 옮겼다. 이번에는 이 사이트가 검색 엔진과 AI에게 어떻게 보이는지를 점검했다. 요즘은 검색 결과 목록보다 ChatGPT나 Perplexity, Google AI Overview가 내놓는 답변에서 사이트를 만나는 일이 많아졌다. 그래서 SEO만이 아니라 AEO, GEO까지 같이 보기로 했다.
