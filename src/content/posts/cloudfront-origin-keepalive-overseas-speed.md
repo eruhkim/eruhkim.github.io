@@ -1,7 +1,7 @@
 ---
 title: CloudFront 원본 연결 유지를 5초에서 60초로 늘렸더니 미국에서 클릭이 3배 빨라졌다
 description: 서울 원본 앞에 CloudFront를 두었는데, 미국에서 10초 간격으로 클릭하면 기존 서버와 거의 같은 속도였다. 엣지와 서울 사이의 연결이 5초만 유지되어 클릭마다 태평양을 건너 TLS를 새로 맺고 있었다. keepalive timeout을 60초로 늘리고 다시 잰 기록.
-pubDate: 2026-12-14
+pubDate: 2026-12-16
 tags: [aws, cloudfront, cdk, network]
 draft: true
 ---
