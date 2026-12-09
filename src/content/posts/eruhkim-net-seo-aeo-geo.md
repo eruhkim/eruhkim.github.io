@@ -9,7 +9,7 @@ draft: true
 <!-- 초안 메모 (공개 전에 지울 것)
 - Bing이 제목을 몇 자부터 길다고 보는지는 확인하지 못해 숫자를 쓰지 않았다.
 - 제목을 줄인 뒤 Bing에서 다시 검사해 경고가 사라졌는지는 확인되지 않았다.
-- Rich Results Test 같은 외부 검증기는 돌리지 않았고, 검색 순위나 AI 답변 노출, SNS 미리보기 변화도 확인하지 않았다. 본문에도 그렇게 적었다. 확인한 게 있으면 마치며에 보탤 것.
+- Google 리치 검색결과 테스트는 배포 뒤 eruhkim.net 홈(프로필 페이지)과 이 블로그 글 하나(글)로 돌려 봤고 둘 다 유효 1개였다. 검색 순위, AI 답변 노출, SNS 미리보기 변화는 아직 확인하지 않았다.
 - Bing Webmaster Tools는 "등록했다"고만 썼다. Search Console에서 가져왔는지는 추정이라 뺐다.
 - LinkedIn은 "Contact info에 원래 있었다"고만 썼다. 프로필이 실제로 연결돼 있는지 확인.
 - llms.txt 관련 외부 조사 수치(Ahrefs 등)는 검색 결과로만 봐서 뺐다.
@@ -378,7 +378,7 @@ llms.txt는 여기에도 넣지 않았다. GitHub Pages는 접속 로그를 볼 
 
 해 보니 AEO, GEO라고 해서 특별한 비법이 있는 건 아니었다. AI 크롤러가 HTML을 잘 읽을 수 있게 두고, "누구에 대한 페이지인지"를 구조화 데이터와 상호 링크로 분명히 하고, 나머지는 원래 SEO에서 하던 일이다. 가장 도움이 된 건 CloudFront 로그였다. 어떤 봇이 무엇을 가져가는지, ChatGPT가 실제로 어떤 페이지를 출처로 쓰는지가 그대로 보인다. "llms.txt를 넣어야 하나" 같은 질문도 남의 의견보다 내 로그로 답하는 게 빨랐다.
 
-Google Rich Results Test 같은 외부 검증기로는 아직 확인하지 않았다. 색인과 구조화 데이터가 반영되기까지는 며칠에서 몇 주가 걸린다. 그 뒤 Search Console과 Bing 리포트, 그리고 로그의 `ChatGPT-User` 같은 요청이 어떻게 바뀌는지 볼 생각이다.
+구조화 데이터는 배포한 뒤 Google 리치 검색결과 테스트로 확인했다. eruhkim.net 홈은 **프로필 페이지**, 이 블로그의 글은 **글(Article)** 로 인식됐고, 둘 다 유효한 항목 1개로 오류 없이 통과했다. 다만 테스트를 통과했다고 바로 검색 결과에 나오는 건 아니다. 색인과 구조화 데이터가 반영되기까지는 며칠에서 몇 주가 걸린다. 그 뒤 Search Console과 Bing 리포트, 그리고 로그의 `ChatGPT-User` 같은 요청이 어떻게 바뀌는지 볼 생각이다.
 
 ## 참고
 
@@ -392,4 +392,5 @@ Google Rich Results Test 같은 외부 검증기로는 아직 확인하지 않�
 - [Overview of OpenAI Crawlers](https://platform.openai.com/docs/bots)
 - [The /llms.txt file](https://llmstxt.org/)
 - [Testing functions - Amazon CloudFront 개발자 안내서](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/test-function.html)
+- [리치 검색결과 테스트 - Google](https://search.google.com/test/rich-results)
 - [Bing Webmaster Tools](https://www.bing.com/webmasters)
