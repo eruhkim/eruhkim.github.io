@@ -1,7 +1,7 @@
 ---
 title: 개인 사이트 SEO·AEO·GEO 점검하기 – JSON-LD, OG 카드, 그리고 llms.txt를 넣지 않은 이유
 description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. llms.txt는 CloudFront 로그를 보고 넣지 않기로 했다.
-pubDate: 2026-12-09
+pubDate: 2026-12-14
 tags: [seo, aeo, geo, aws, cloudfront]
 draft: true
 ---

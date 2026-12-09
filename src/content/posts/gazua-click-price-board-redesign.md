@@ -1,7 +1,7 @@
 ---
 title: 카드 네 장을 괘선 시세판 하나로 – gazua.click 홈 화면 개편
 description: 그림자 카드, 코인 색 배지, 등락률 알약, 깜빡이는 LIVE 점을 걷어내고 얇은 선으로 칸을 나눈 시세판 하나로 바꿨다. 디자인 가이드의 규칙을 기준으로 글자 크기는 3단계, 최소 13px, 폰트는 하나로 정리했다.
-pubDate: 2026-12-26
+pubDate: 2026-12-23
 tags: [css, design, typescript, gazua-click]
 draft: true
 ---

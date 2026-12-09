@@ -1,7 +1,7 @@
 ---
 title: 내 사이트들을 Lighthouse로 검사하고 고쳤다 – 대비, 확대, 이미지, 그리고 광고가 만든 CLS
 description: 이력서 사이트, 이 블로그, Tistory 블로그, 암호화폐 시세 사이트를 Lighthouse CLI로 모바일과 데스크톱에서 검사했다. 접근성은 흐린 글자색 두 개, 확대 금지 viewport, 중복 링크를 고쳐 100점을 만들었다. 성능은 이미지 크기를 손봤지만, 시세 사이트 모바일 점수를 깎던 CLS는 코드가 아니라 AdSense 자동 광고 때문이었다.
-pubDate: 2026-12-09
+pubDate: 2026-12-11
 tags: [lighthouse, accessibility, performance, wcag, css]
 draft: true
 ---
