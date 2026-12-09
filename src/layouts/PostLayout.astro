@@ -8,7 +8,7 @@ type Props = Post['data'];
 const { title, description, pubDate, updatedDate, tags, draft } = Astro.props;
 ---
 
-<Base title={title} description={description} type="article">
+<Base title={title} description={description} type="article" article={{ pubDate, updatedDate, tags }}>
 	<article>
 		<header class="post-head">
 			<p class="meta">

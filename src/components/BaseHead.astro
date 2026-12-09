@@ -1,16 +1,81 @@
 ---
 import '../styles/global.css';
-import { SITE_TITLE } from '../consts';
+import { AUTHOR_ID, AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from '../consts';
+
+export interface ArticleMeta {
+	pubDate: Date;
+	updatedDate?: Date;
+	tags?: string[];
+}
 
 interface Props {
 	title: string;
 	description: string;
 	type?: 'website' | 'article';
+	article?: ArticleMeta;
 }
 
-const { title, description, type = 'website' } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
+const { title, description, type = 'website', article } = Astro.props;
+const site = Astro.site!;
+const canonicalURL = new URL(Astro.url.pathname, site);
+const isHome = Astro.url.pathname === '/';
+
+// <title>: only the main title (before " – ") plus a short site name, so search results don't cut it off.
+// The page's h1 and og:title keep the full title with its subtitle.
+const mainTitle = title.split(' – ')[0];
+const fullTitle = title === SITE_TITLE ? title : `${mainTitle} | ${SITE_NAME}`;
+
+const ogImage = new URL('/og.png', site);
+const blogId = new URL('/#blog', site).href;
+
+// The author is the same Person that eruhkim.net describes (same @id), so search engines and
+// AI answers can tie these posts to that profile.
+const author = { '@type': 'Person', '@id': AUTHOR_ID, name: AUTHOR_NAME, url: AUTHOR_URL };
+
+let jsonLd: object | undefined;
+if (article) {
+	jsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		'@id': `${canonicalURL.href}#post`,
+		url: canonicalURL.href,
+		mainEntityOfPage: canonicalURL.href,
+		headline: title.length > 110 ? mainTitle : title,
+		description,
+		inLanguage: 'ko-KR',
+		datePublished: article.pubDate.toISOString(),
+		dateModified: (article.updatedDate ?? article.pubDate).toISOString(),
+		author,
+		publisher: author,
+		image: ogImage.href,
+		keywords: article.tags?.join(', '),
+		isPartOf: { '@type': 'Blog', '@id': blogId, name: SITE_TITLE, url: site.href },
+	};
+} else if (isHome) {
+	jsonLd = {
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'Blog',
+				'@id': blogId,
+				name: SITE_TITLE,
+				url: site.href,
+				description: SITE_DESCRIPTION,
+				inLanguage: 'ko-KR',
+				author,
+				publisher: author,
+			},
+			{
+				'@type': 'WebSite',
+				'@id': new URL('/#website', site).href,
+				name: SITE_TITLE,
+				url: site.href,
+				inLanguage: 'ko-KR',
+				publisher: { '@id': AUTHOR_ID },
+			},
+		],
+	};
+}
 ---
 
 <meta charset="utf-8" />
@@ -24,17 +89,30 @@ const fullTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 	href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', site)} />
 <link rel="canonical" href={canonicalURL} />
 <meta name="generator" content={Astro.generator} />
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
+<meta name="author" content={AUTHOR_NAME} />
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE_NAME} – ${SITE_DESCRIPTION}`} />
+{article && <meta property="article:published_time" content={article.pubDate.toISOString()} />}
+{article?.updatedDate && <meta property="article:modified_time" content={article.updatedDate.toISOString()} />}
+{article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
