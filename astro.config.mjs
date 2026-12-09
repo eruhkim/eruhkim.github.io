@@ -12,6 +12,8 @@ const POSTS_DIR = new URL('./src/content/posts/', import.meta.url);
  * the frontmatter. The home page and /about/ get the newest post's date.
  */
 function postDates() {
+	// Same rule as isPublished() in src/lib/posts.ts: no drafts, no pubDate after today (KST).
+	const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 	/** @type {Map<string, string>} */
 	const dates = new Map();
 	for (const file of readdirSync(POSTS_DIR)) {
@@ -19,6 +21,8 @@ function postDates() {
 		if (!m) continue;
 		const fm = readFileSync(new URL(file, POSTS_DIR), 'utf8').split(/^---$/m)[1] ?? '';
 		if (/^draft:\s*true\s*$/m.test(fm)) continue;
+		const pub = fm.match(/^pubDate:\s*(\S+)/m)?.[1];
+		if (!pub || new Date(pub).toISOString().slice(0, 10) > today) continue;
 		const date = (fm.match(/^updatedDate:\s*(\S+)/m) ?? fm.match(/^pubDate:\s*(\S+)/m))?.[1];
 		if (date) dates.set(`${SITE}/posts/${m[1]}/`, new Date(date).toISOString());
 	}

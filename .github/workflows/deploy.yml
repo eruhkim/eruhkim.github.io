@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild every morning so posts with a future pubDate appear on their day.
+  # 22:00 UTC = 07:00 KST. GitHub may start scheduled runs late.
+  schedule:
+    - cron: '0 22 * * *'
   workflow_dispatch:
 
 permissions:
