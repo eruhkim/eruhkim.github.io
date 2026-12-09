@@ -6,7 +6,7 @@ tags: [security, 2fa, totp, passkey, django]
 draft: true
 ---
 
-내가 운영하는 사이트는 오래전부터 Perl CGI로 돌았다. 이것을 Python(Django)으로 옮기고 있는데, 옮기는 김에 원래 없던 기능을 하나 넣었다. **2단계 인증**이다.
+내가 운영하는 오래된 사이트를 Python(Django)으로 옮기고 있는데, 옮기는 김에 원래 없던 기능을 하나 넣었다. **2단계 인증**이다.
 
 순서는 이렇게 잡았다.
 
@@ -53,7 +53,7 @@ def _fernet():
 TOTP 코드는 30초 동안 유효하고, 폰 시계가 어긋날 수 있어 앞뒤 한 칸(±30초)까지 받는다. 그러면 같은 코드가 최대 90초 동안 살아 있다. 어깨 너머로 본 코드나 피싱 사이트가 중계한 코드를 그 안에 한 번 더 쓰는 걸 막으려고, 마지막으로 받은 30초 칸 번호(`last_step`)를 저장해 두고 그보다 큰 칸만 받는다.
 
 ```python
-cur.execute("UPDATE bw_2fa_totp SET last_step = %s WHERE uid = %s AND last_step < %s",
+cur.execute("UPDATE site_2fa_totp SET last_step = %s WHERE uid = %s AND last_step < %s",
             [step, uid, step])
 return cur.rowcount == 1
 ```
@@ -82,7 +82,7 @@ return cur.rowcount == 1
 
 운영자용 2단계 인증을 배포한 날 바로 사고가 하나 났다.
 
-새 사이트는 아직 옛 Perl 사이트와 같은 DB를 쓰면서, 단계적으로 쓰기를 열고 있다. 그래서 서비스용 DB 계정은 대부분 테이블에 읽기만 있고, 필요한 테이블에만 쓰기를 하나씩 준다. 2단계 인증의 테이블 세 개(`bw_2fa_totp`, `bw_2fa_passkey`, `bw_2fa_recovery`)도 마찬가지로 `INSERT, UPDATE, DELETE`를 줘야 했다.
+새 사이트는 아직 옛 사이트와 같은 DB를 쓰면서, 단계적으로 쓰기를 열고 있다. 그래서 서비스용 DB 계정은 대부분 테이블에 읽기만 있고, 필요한 테이블에만 쓰기를 하나씩 준다. 2단계 인증의 테이블 세 개(`site_2fa_totp`, `site_2fa_passkey`, `site_2fa_recovery`)도 마찬가지로 `INSERT, UPDATE, DELETE`를 줘야 했다.
 
 런북의 절차는 "서비스 설정 파일에서 `SITE_DB_USER`를 읽어 그 계정에 권한을 준다"였다.
 
@@ -93,7 +93,7 @@ DBU=$(grep -oP '^SITE_DB_USER=\K.*' <기본 설정 파일>); echo "$DBU"
 권한을 주고, `SHOW GRANTS`로 세 줄이 나오는 것까지 확인했다. 그런데 운영자가 인증 앱을 등록하자 500이 났다.
 
 ```text
-1142 ... command denied to user '<쓰기 단계 계정>'@'localhost' for table 'bw_2fa_totp'
+1142 ... command denied to user '<쓰기 단계 계정>'@'localhost' for table 'site_2fa_totp'
 ```
 
 서비스는 설정 파일을 **두 개** 읽는다. 기본 설정 파일 다음에 DB 설정 파일을 읽고, 쓰기 단계에 들어가면서 DB 설정 파일 쪽에 다른 `SITE_DB_USER`가 들어가 있었다. 뒤에 읽은 값이 이기니, 서비스는 처음 생각한 계정이 아니라 쓰기 단계용 계정으로 DB에 붙고 있었다. 권한은 쓰이지 않는 계정에 정확하게 들어가 있었던 것이다.
@@ -162,7 +162,7 @@ throttle.otp_succeeded(user["uid"])
 for i in range(10):  # 매번 새 주소: 주소별 카운터는 1에 머문다
     c, ip = Client(), {"HTTP_X_FORWARDED_FOR": f"203.0.113.{i + 1}"}
     pending = pending_of(password_step(c, **ip))
-    c.post("/main/login.cgi", {"pending": pending, "otp": wrong_code(secret)}, **ip)
+    c.post("/login/", {"pending": pending, "otp": wrong_code(secret)}, **ip)
 ...
 assert r.status_code == 429 and "site_session" not in r.cookies
 ```

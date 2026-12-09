@@ -1,8 +1,8 @@
 ---
 title: 개인 사이트 SEO·AEO·GEO 점검하기 – JSON-LD, OG 카드, 그리고 llms.txt를 넣지 않은 이유
-description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. llms.txt는 CloudFront 로그를 보고 넣지 않기로 했다.
+description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. llms.txt는 CloudFront 로그를 보고 넣지 않기로 했다. 같은 기준으로 이 블로그(Tech Notes)에도 JSON-LD, OG 카드, 짧은 제목, sitemap 날짜를 적용했다.
 pubDate: 2026-12-14
-tags: [seo, aeo, geo, aws, cloudfront]
+tags: [seo, aeo, geo, aws, cloudfront, astro]
 draft: true
 ---
 
@@ -305,6 +305,59 @@ HTML은 배포하면 곧 보여야 하니 5분으로 짧게, CSS·이미지·PDF
 
 한 가지 함정이 있다. `aws s3 sync`는 바뀐 파일만 올리기 때문에, 이미 올라가 있던 파일에는 새 헤더가 붙지 않는다. 처음 한 번은 같은 조건으로 `aws s3 cp --recursive`를 돌려 전체를 다시 올렸다.
 
+## 이 블로그(Tech Notes)에도 적용했다
+
+eruhkim.net을 마치고 나서, 이 블로그도 같은 기준으로 점검했다. Astro로 만든 정적 블로그이고 GitHub Pages에서 돈다. 처음 만들 때 넣어 둔 기본은 되어 있었다.
+
+- `<html lang="ko">`, 페이지마다 다른 title과 description, canonical
+- Open Graph 기본 태그(`og:type`, `og:url`, `og:title`, `og:description`)
+- `@astrojs/sitemap`으로 만든 sitemap(초안 제외), sitemap을 가리키는 robots.txt, RSS
+
+빠진 것은 eruhkim.net에서 고친 것과 거의 같았다. JSON-LD가 하나도 없었고, OG 이미지가 없어 공유하면 작은 카드로만 나왔고, 제목이 길었고, sitemap에는 날짜가 없는 대신 태그 페이지가 잔뜩 들어 있었다.
+
+**JSON-LD.** 글마다 `BlogPosting`, 홈에는 `Blog`와 `WebSite`를 넣었다. 핵심은 저자다. 저자를 새로 정의하지 않고 eruhkim.net의 `Person`과 **같은 `@id`** 를 쓴다.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "...",
+  "datePublished": "2026-11-13T00:00:00.000Z",
+  "author": {
+    "@type": "Person",
+    "@id": "https://eruhkim.net/#person",
+    "name": "Hojin Kim",
+    "url": "https://eruhkim.net/"
+  },
+  "isPartOf": { "@type": "Blog", "@id": "https://eruhkim.github.io/#blog" }
+}
+```
+
+eruhkim.net의 `sameAs`에는 이미 이 블로그 주소가 들어 있다. 이제 블로그 글도 그 `@id`를 저자로 가리키니, 앞에서 말한 "양쪽에서 가리키기"가 블로그까지 이어진다.
+
+**제목.** 글 제목이 "본제목 – 부제" 꼴이라 원래도 긴데, 뒤에 ` | Tech Notes by Hojin Kim`(26자)까지 붙어 있었다. 공개 글 17편 모두 `<title>`이 60자를 넘었고 평균 87자였다. `<title>`에는 " – " 앞의 본제목만 쓰고 뒤에는 ` | Tech Notes`만 붙이도록 바꿨다. 화면의 `h1`과 `og:title`에는 부제까지 그대로 나온다. 평균은 46자가 됐고, 60자를 넘는 글은 한 편만 남았다.
+
+```js
+const mainTitle = title.split(' – ')[0];
+const fullTitle = `${mainTitle} | Tech Notes`;
+```
+
+**OG 카드.** eruhkim.net 카드와 같은 모양으로 1200×630 이미지를 하나 만들어 모든 페이지에 걸고, Twitter 카드를 `summary_large_image`로 바꿨다. 글마다 다른 카드는 아직 만들지 않았다. 글에는 `article:published_time`, `article:tag`도 넣었다.
+
+**sitemap.** `@astrojs/sitemap`의 `filter`로 태그 페이지를 빼고, `serialize`로 글마다 `lastmod`를 넣었다. 날짜는 글 frontmatter의 `updatedDate`(없으면 `pubDate`)다. URL은 64개에서 19개(홈, 소개, 글 17편)가 됐다.
+
+```js
+sitemap({
+  filter: (page) => !page.startsWith(`${SITE}/tags/`),
+  serialize(item) {
+    const lastmod = dates.get(item.url) ?? newest;
+    return lastmod ? { ...item, lastmod } : item;
+  },
+}),
+```
+
+llms.txt는 여기에도 넣지 않았다. GitHub Pages는 접속 로그를 볼 수 없어서, eruhkim.net처럼 로그를 보고 판단할 근거가 없다는 점도 있다.
+
 ## 손대지 않은 것
 
 점검에서 나왔지만 일부러 그대로 둔 것도 있다.
@@ -321,6 +374,7 @@ HTML은 배포하면 곧 보여야 하니 5분으로 짧게, CSS·이미지·PDF
 - **SEO**: 제목 길이, 한국어 설명 메타, sitemap `lastmod`, 중복 URL 301, `Cache-Control`, Bing Webmaster Tools 등록
 - **AEO**: JSON-LD `ProfilePage`/`Person`/`WebSite`/`ScholarlyArticle`, 언어가 달라도 같은 `@id`
 - **GEO**: `sameAs`와 상대 프로필의 역링크, OG 카드, 로그를 보고 llms.txt는 넣지 않기
+- **이 블로그**: 같은 `Person` `@id`를 저자로 쓰는 `BlogPosting`, 짧은 `<title>`, OG 카드, sitemap `lastmod`와 태그 페이지 제외
 
 해 보니 AEO, GEO라고 해서 특별한 비법이 있는 건 아니었다. AI 크롤러가 HTML을 잘 읽을 수 있게 두고, "누구에 대한 페이지인지"를 구조화 데이터와 상호 링크로 분명히 하고, 나머지는 원래 SEO에서 하던 일이다. 가장 도움이 된 건 CloudFront 로그였다. 어떤 봇이 무엇을 가져가는지, ChatGPT가 실제로 어떤 페이지를 출처로 쓰는지가 그대로 보인다. "llms.txt를 넣어야 하나" 같은 질문도 남의 의견보다 내 로그로 답하는 게 빨랐다.
 
@@ -332,6 +386,8 @@ Google Rich Results Test 같은 외부 검증기로는 아직 확인하지 않�
 - [Profile page (ProfilePage) structured data - Google Search Central](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
 - [AI features and your website - Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)
 - [schema.org Person](https://schema.org/Person)
+- [schema.org BlogPosting](https://schema.org/BlogPosting)
+- [@astrojs/sitemap - Astro Docs](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
 - [The Open Graph protocol](https://ogp.me/)
 - [Overview of OpenAI Crawlers](https://platform.openai.com/docs/bots)
 - [The /llms.txt file](https://llmstxt.org/)
