@@ -3,19 +3,7 @@ title: 카드 네 장을 괘선 시세판 하나로 – gazua.click 홈 화면 �
 description: 그림자 카드, 코인 색 배지, 등락률 알약, 깜빡이는 LIVE 점을 걷어내고 얇은 선으로 칸을 나눈 시세판 하나로 바꿨다. 디자인 가이드의 규칙을 기준으로 글자 크기는 3단계, 최소 13px, 폰트는 하나로 정리했다.
 pubDate: 2026-12-23
 tags: [css, design, typescript, gazua-click]
-draft: true
 ---
-
-<!-- 초안 메모
-- 동기: 원래 세션에서 요청은 "gazua.click 을 gemini-frontend-design 에 맞게 고쳐줘" 한 줄이었고, 이전 디자인의 어디가 마음에 안 들었는지는 기록에 없다. 본문은 "가이드 규칙을 기준으로 고쳤다"로만 썼다. 개인적인 동기(예: 모바일 글씨가 작아 불편했다 등)가 있으면 서론에 한두 문장 보태 주세요.
-- gemini-frontend-design 출처: skills-lock.json 기준 GitHub google-gemini/demolab 의 skills/gemini-frontend-design/SKILL.md (메타데이터상 author Google Gemini, Apache-2.0). 공개 저장소 URL이 맞는지 확인하고 참고에 링크를 넣을지 정해 주세요.
-- 스크린샷: 세션에서 작업 전후 4장(데스크톱 전/후, 모바일 전/후)을 찍었다. 가격은 테스트용 목 데이터다. 넣으려면 글 폴더 구조(index.md + 이미지)로 바꿔야 한다.
-- Lighthouse 글(/posts/lighthouse-a11y-performance/)로 링크를 걸었다. 32px을 고른 이유(16px 표시의 2배, 레티나 대응)는 커밋 메시지 "shown at 16px"에서 추정한 것이다.
-- 대비: 새 --muted 색의 대비 수치는 이번 세션에서 재지 않았다. WCAG AA 글(wcag-aa-text-contrast)과 연결할지 판단해 주세요.
-- 배포 확인: 사이트가 app.css?v=3 을 내려주는 것은 확인했지만 CodePipeline 실행 기록 자체는 보지 못했다(도구에 연결된 프로필이 다른 계정). 본문엔 "사이트가 새 HTML을 내려준다"까지만 썼다.
-- 배포 직후 실제 화면에서 헤더 바로 아래 AdSense 자동 광고가 크게 들어가 있었다. 디자인 변경과는 무관해 본문에서 뺐다. 다룰지 판단해 주세요.
-- 타입체크는 로컬에 node_modules가 없어 못 돌렸고 CodeBuild의 npm run typecheck에 맡겼다.
--->
 
 [gazua.click](https://gazua.click)은 내가 운영하는 암호화폐 시세 사이트다. 홈 화면 하나에 비트코인, 이더리움, 리플, 도지코인 네 개의 원화 시세와 거래소별 가격(코인원, 업비트, 바이낸스), 김프(김치 프리미엄), 차트가 있다. 이 홈 화면의 겉모습을 다시 만들었다. 화면 구성(시세 → 차트 → 후원)과 기능은 그대로 두고 **장식을 빼고 숫자가 먼저 보이게** 하는 것이 목표였다.
 

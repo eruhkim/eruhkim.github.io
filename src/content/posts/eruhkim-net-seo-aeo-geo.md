@@ -3,19 +3,7 @@ title: 개인 사이트 SEO·AEO·GEO 점검하기 – JSON-LD, OG 카드, 그�
 description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. llms.txt는 CloudFront 로그를 보고 넣지 않기로 했다. 같은 기준으로 이 블로그(Tech Notes)에도 JSON-LD, OG 카드, 짧은 제목, sitemap 날짜를 적용했다.
 pubDate: 2026-12-14
 tags: [seo, aeo, geo, aws, cloudfront, astro]
-draft: true
 ---
-
-<!-- 초안 메모 (공개 전에 지울 것)
-- Bing이 제목을 몇 자부터 길다고 보는지는 확인하지 못해 숫자를 쓰지 않았다.
-- 제목을 줄인 뒤 Bing에서 다시 검사해 경고가 사라졌는지는 확인되지 않았다.
-- Google 리치 검색결과 테스트는 배포 뒤 eruhkim.net 홈(프로필 페이지)과 이 블로그 글 하나(글)로 돌려 봤고 둘 다 유효 1개였다. 검색 순위, AI 답변 노출, SNS 미리보기 변화는 아직 확인하지 않았다.
-- Bing Webmaster Tools는 "등록했다"고만 썼다. Search Console에서 가져왔는지는 추정이라 뺐다.
-- LinkedIn은 "Contact info에 원래 있었다"고만 썼다. 프로필이 실제로 연결돼 있는지 확인.
-- llms.txt 관련 외부 조사 수치(Ahrefs 등)는 검색 결과로만 봐서 뺐다.
-- 함수 테스트 케이스는 비공개 경로 2개를 빼고 9개만 실었다. 그래서 "테스트 11개"라는 숫자는 쓰지 않았다.
-- 참고 링크 중 Google "AI features and your website", OpenAI 크롤러 문서(platform.openai.com/docs/bots), llmstxt.org는 열어서 확인하지 않았다.
--->
 
 [지난번](/posts/cloudfront-function-www-redirect/)에 eruhkim.net의 www 리다이렉트를 CloudFront Function으로 옮겼다. 이번에는 이 사이트가 검색 엔진과 AI에게 어떻게 보이는지를 점검했다. 요즘은 검색 결과 목록보다 ChatGPT나 Perplexity, Google AI Overview가 내놓는 답변에서 사이트를 만나는 일이 많아졌다. 그래서 SEO만이 아니라 AEO, GEO까지 같이 보기로 했다.
 
