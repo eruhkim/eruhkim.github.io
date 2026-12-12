@@ -1,0 +1,150 @@
+---
+title: 사진 보관함을 외장 HDD와 S3 Deep Archive에 백업하기 – osxphotos와 launchd
+description: iCloud 사진에만 20년 치 사진을 맡겨 두기가 불안해서, osxphotos로 사진 보관함을 외장 HDD에 연/월 폴더로 내보내고 S3 Glacier Deep Archive에 한 번 더 올리게 했다. 바뀐 것만 내보내는 --update, iCloud에만 있는 원본을 받아 오는 --download-missing, launchd에서 전체 디스크 접근 권한 문제를 푼 방법, Deep Archive에 올릴 때 피해야 할 파일까지 정리했다.
+pubDate: 2026-12-25
+tags: [macos, photos, osxphotos, aws, s3, backup]
+draft: true
+---
+
+사진은 전부 Mac의 사진 앱과 iCloud 사진에 있다. 2003년부터 쌓인 사진과 동영상이 13만 장이 넘는다. iCloud가 동기화는 해 주지만, 동기화는 백업이 아니다. 실수로 지우면 지운 것도 그대로 동기화되고, 계정에 문제가 생기면 한꺼번에 못 쓰게 된다.
+
+그래서 사진 보관함을 두 군데에 더 두기로 했다.
+
+```text
+사진 앱(iCloud 사진)
+   │  osxphotos export --update      ← 매일 새벽, 바뀐 것만
+   ▼
+외장 HDD  /Volumes/…/PhotosLibraryExport/2024/07/IMG_1234.HEIC
+   │  aws s3 sync --storage-class DEEP_ARCHIVE
+   ▼
+S3 Glacier Deep Archive (서울 리전)
+```
+
+외장 HDD는 금방 꺼내 볼 수 있는 사본이고, S3 Deep Archive는 집에 무슨 일이 생겼을 때를 위한 사본이다.
+
+## osxphotos가 필요한 이유
+
+사진 보관함(`Photos Library.photoslibrary`)은 그 자체가 하나의 패키지라서, 통째로 복사해 두면 사진 앱으로 열어야만 볼 수 있다. 사진 앱의 "내보내기"는 폴더 구조나 메타데이터를 원하는 대로 다루기 어렵고, 매번 손으로 해야 한다.
+
+[osxphotos](https://github.com/RhetTbull/osxphotos)는 사진 보관함의 데이터베이스를 직접 읽어서 사진을 내보내는 오픈 소스 명령줄 도구다. 날짜, 앨범, 인물, 키워드 같은 정보로 폴더 구조와 파일 이름을 정할 수 있고, 한 번 내보낸 뒤에는 **바뀐 것만** 다시 내보낼 수 있다. 명령줄 도구라 스크립트로 묶어서 자동으로 돌리기도 좋다.
+
+설치는 `uv`로 했다.
+
+```bash
+uv tool install osxphotos
+```
+
+## 내보내기 명령
+
+백업 스크립트에서 쓰는 `osxphotos export` 명령이다.
+
+```bash
+osxphotos export "$EXPORT_DIR" \
+  --update \
+  --directory "{created.year}/{created.mm}" \
+  --sidecar XMP \
+  --download-missing \
+  --use-photokit \
+  --retry 3 \
+  --touch-file \
+  --report "$LOG_DIR/export-$(date +%Y%m%d-%H%M%S).csv" \
+  --no-progress
+```
+
+옵션마다 이유가 있다.
+
+- **`--update`**: 내보낸 기록을 대상 폴더의 `.osxphotos_export.db`에 남겨 두고, 다음부터는 새로 생기거나 바뀐 사진만 내보낸다. 매일 돌려도 부담이 없는 이유다.
+- **`--directory "{created.year}/{created.mm}"`**: 찍은 날짜로 `2024/07/` 같은 연/월 폴더를 만든다. 사진 앱 없이도 날짜로 찾아갈 수 있다.
+- **`--sidecar XMP`**: 사진마다 `.xmp` 파일을 하나씩 만들어서 키워드, 인물, 위치, 설명 같은 사진 앱의 정보를 남긴다. 원본 파일은 건드리지 않고, 나중에 다른 사진 프로그램으로 옮겨도 이 정보를 읽을 수 있다.
+- **`--download-missing`**, **`--use-photokit`**: "Mac 저장 공간 최적화"를 켜 두면 원본이 iCloud에만 있고 Mac에는 작은 미리보기만 있는 사진이 많다. 이런 사진은 iCloud에서 원본을 받아 와서 내보낸다. `--use-photokit`은 사진 앱을 AppleScript로 조작하는 대신 PhotoKit으로 받아 오게 한다.
+- **`--retry 3`**: iCloud에서 받다가 실패하면 세 번까지 다시 시도한다.
+- **`--touch-file`**: 내보낸 파일의 수정 시각을 사진을 찍은 시각으로 맞춘다. Finder에서 날짜순으로 정렬해도 찍은 순서대로 보인다.
+- **`--report`**: 사진마다 무엇을 했는지(새로 내보냄, 갱신, 건너뜀, 오류)를 CSV로 남긴다. 오류가 난 사진을 나중에 찾기 좋다.
+
+기본값으로 편집한 사진은 원본과 편집본을 둘 다 내보내고, 라이브 포토는 사진과 짧은 동영상을 함께 내보낸다.
+
+일부러 **쓰지 않은 옵션**도 있다. `--cleanup`은 사진 앱에 없는 파일을 내보낸 폴더에서 지운다. 하지만 백업에서 가장 막고 싶은 게 "사진 앱에서 실수로 지운 사진이 백업에서도 사라지는 것"이라, 외장 HDD에서는 아무것도 지우지 않게 했다.
+
+## S3 Glacier Deep Archive에 한 번 더
+
+외장 HDD도 집에 있으니, 집 밖에 사본을 하나 더 둔다. 자주 꺼내 볼 일이 없는 데이터라 S3에서 가장 싼 스토리지 클래스인 **Glacier Deep Archive**를 골랐다. 대신 꺼낼 때 복원 요청을 하고 최대 12시간(대량 복원은 48시간)을 기다려야 하고, 한 번 올린 객체는 **최소 180일 치 요금**이 붙는다.
+
+```bash
+aws s3 sync "$EXPORT_DIR" "s3://$S3_BUCKET/$S3_PREFIX" \
+  --profile photo-backup \
+  --storage-class DEEP_ARCHIVE \
+  --exclude ".osxphotos_export.db*" \
+  --exclude "*.DS_Store" \
+  --exclude "._*" \
+  --no-progress \
+  --only-show-errors
+```
+
+`--delete`는 쓰지 않는다. 외장 HDD와 마찬가지로 S3에서도 지우지 않는다.
+
+여기서 주의할 파일이 `.osxphotos_export.db`다. osxphotos가 `--update`를 위해 매번 고치는 데이터베이스라서, 그대로 두면 `aws s3 sync`가 매일 새 버전을 올린다. Deep Archive에서는 덮어쓸 때마다 이전 객체에도 180일 치 요금이 붙으니, 매일 바뀌는 파일은 올리지 않는 게 맞다. 이 DB는 외장 HDD에만 있으면 된다. `.DS_Store`와 `._*`처럼 macOS가 만드는 파일도 같은 이유로 뺐다.
+
+AWS 자격 증명은 장기 액세스 키 대신 `aws login`으로 받은 세션을 쓴다([액세스 키가 하나도 없는 AWS 계정](/posts/aws-no-access-keys/)). `photo-backup` 프로필은 이 버킷에 올리는 권한만 가진다. 세션이 끝나 있으면 업로드를 건너뛰고 macOS 알림을 띄운다.
+
+```bash
+if ! aws sts get-caller-identity --profile photo-backup >/dev/null 2>&1; then
+  osascript -e 'display notification "aws login --profile photo-backup 을 다시 해주세요" with title "사진 백업: S3 업로드 건너뜀"'
+  exit 0
+fi
+```
+
+외장 HDD 쪽 백업은 이미 끝난 뒤라, S3 업로드가 하루 이틀 밀려도 크게 문제 되지 않는다.
+
+## launchd로 매일 새벽에
+
+스크립트는 launchd가 매일 새벽 4시에 실행한다. Mac이 그 시각에 잠자기 상태였다면 깨어날 때 실행된다.
+
+```xml
+<key>StartCalendarInterval</key>
+<dict>
+  <key>Hour</key>
+  <integer>4</integer>
+  <key>Minute</key>
+  <integer>0</integer>
+</dict>
+<key>ProcessType</key>
+<string>Background</string>
+<key>LowPriorityIO</key>
+<true/>
+```
+
+`LowPriorityIO`를 켜서, 백업이 도는 동안에도 Mac을 쓰는 데 방해가 덜 되게 했다.
+
+스크립트에는 몇 가지 안전장치를 넣었다.
+
+- **외장 HDD가 없으면 조용히 끝낸다.** 외장 HDD가 늘 연결돼 있지는 않다.
+- **잠금 디렉터리로 겹쳐 돌지 않게 한다.** 첫 백업은 며칠이 걸리기 때문에, 다음 날 새벽 4시에 두 번째 백업이 같이 돌면 안 된다. `mkdir`는 이미 있으면 실패하니 잠금으로 쓰기 좋다.
+- **내보내기가 실패하면 S3 업로드를 하지 않는다.** 반쯤 내보낸 상태를 올릴 이유가 없다.
+- **날짜별 로그**를 `~/Library/Logs/photo-backup/`에 남긴다.
+
+### 함정: launchd에서 돌리면 사진 보관함을 못 읽는다
+
+터미널에서는 잘 되는 스크립트도 launchd로 돌리면 사진 보관함과 외장 HDD에 접근하지 못한다. macOS의 개인정보 보호(TCC) 때문이다. 터미널에서 돌릴 때는 터미널 앱이 받은 권한을 쓰지만, launchd가 직접 실행한 `bash`에는 그런 권한이 없다.
+
+`/bin/bash`에 전체 디스크 접근 권한을 주면 해결은 되지만, 그러면 bash로 실행하는 모든 스크립트가 그 권한을 갖게 된다. 그래서 스크립트를 실행하기만 하는 작은 AppleScript 앱을 만들고, **그 앱에만** 전체 디스크 접근 권한을 줬다.
+
+```applescript
+do shell script "/bin/bash /Users/eruhkim/Personal/photo-backup/backup.sh"
+```
+
+스크립트 편집기에서 이 한 줄을 "응용 프로그램"으로 저장하면 `PhotoBackup.app`이 생긴다. 시스템 설정 > 개인정보 보호 및 보안 > 전체 디스크 접근 권한에 이 앱을 추가하고, launchd plist의 `ProgramArguments`에서는 앱 안의 실행 파일(`PhotoBackup.app/Contents/MacOS/applet`)을 부른다.
+
+## 첫 백업
+
+사진 13만 4천여 장을 처음 내보내는 중이다. iCloud에만 있는 원본을 받아 오면서 내보내다 보니 오래 걸린다. 하루가 조금 안 지난 지금 외장 HDD에 115GB가 쌓였고, 끝나려면 아직 멀었다. 잠금 덕분에 그사이 새벽 4시에 시작된 백업은 "이전 백업이 아직 도는 중"이라는 로그만 남기고 바로 끝났다.
+
+첫 백업만 넘기면, 다음부터는 하루 동안 새로 찍은 사진만 내보내고 올리면 된다.
+
+## 정리
+
+- iCloud 사진은 동기화일 뿐 백업이 아니다. 지운 것도 동기화된다.
+- `osxphotos export --update`로 사진 보관함을 연/월 폴더에 내보내면, 사진 앱 없이도 볼 수 있는 사본이 생기고 매일 바뀐 것만 내보낼 수 있다.
+- `--sidecar XMP`로 키워드·인물·위치를 남기고, `--download-missing`으로 iCloud에만 있는 원본까지 받는다.
+- 백업 쪽에서는 지우지 않는다. `--cleanup`과 `aws s3 sync --delete`는 쓰지 않는다.
+- S3 Deep Archive에는 매일 바뀌는 `.osxphotos_export.db`를 올리지 않는다. 덮어쓸 때마다 180일 최소 보관 요금이 붙는다.
+- launchd에서 사진 보관함을 읽으려면 전체 디스크 접근 권한이 필요하다. bash 대신 스크립트를 실행하는 작은 앱에만 권한을 준다.
