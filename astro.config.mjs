@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
-const SITE = 'https://eruhkim.github.io';
+const SITE = 'https://tech.eruhkim.net';
 const POSTS_DIR = new URL('./src/content/posts/', import.meta.url);
 
 /**

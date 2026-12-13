@@ -2,6 +2,8 @@
 
 Tech Notes by Hojin Kim. [Astro](https://astro.build) 정적 블로그, GitHub Actions로 GitHub Pages에 배포.
 
+주소는 https://tech.eruhkim.net/ (2026-12-14부터). DNS는 eruhkim.net Route 53 존의 `tech` CNAME → `eruhkim.github.io`, 사용자 도메인은 저장소 Settings → Pages에 있다. 옛 주소 `eruhkim.github.io/...`는 GitHub Pages가 새 주소로 301 해 준다.
+
 ## 글 쓰기
 
 `src/content/posts/<slug>.md` (또는 `.mdx`) 파일 하나가 글 하나입니다. 파일 이름이 URL이 됩니다 (`/posts/<slug>/`).
