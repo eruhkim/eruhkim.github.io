@@ -1,6 +1,6 @@
 ---
-title: 개인 사이트 SEO·AEO·GEO 점검하기 – JSON-LD, OG 카드, 그리고 llms.txt를 넣지 않은 이유
-description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. llms.txt는 CloudFront 로그를 보고 넣지 않기로 했다. 같은 기준으로 이 블로그(Tech Notes)에도 JSON-LD, OG 카드, 짧은 제목, sitemap 날짜를 적용했다.
+title: 개인 사이트 SEO·AEO·GEO 점검하기 – JSON-LD, OG 카드, 404 응답, 그리고 llms.txt
+description: 정적 개인 사이트(eruhkim.net)를 검색 엔진(SEO), 답변 엔진(AEO), 생성형 AI 검색(GEO) 관점에서 점검했다. JSON-LD와 sameAs로 "누구인지"를 분명히 하고, OG 카드와 제목 길이를 손보고, 중복 URL을 CloudFront Function에서 301로 정리했다. 없는 경로가 403 대신 404를 돌려주게 하고, Googlebot에 논문 PDF를 열고, llms.txt도 넣었다. 같은 기준으로 이 블로그(Tech Notes)에도 JSON-LD, OG 카드, 짧은 제목, sitemap 날짜를 적용했다.
 pubDate: 2026-12-14
 tags: [seo, aeo, geo, aws, cloudfront, astro]
 ---
@@ -81,14 +81,16 @@ Claude-SearchBot      ~40
   "name": "Hojin Kim",
   "alternateName": ["김호진", "eruhkim"],
   "jobTitle": "Head of Development",
-  "worksFor": { "@type": "Organization", "name": "Eigene Korea" },
+  "description": "Head of Development at Eigene Korea. Works on ...",
+  "worksFor": { "@type": "Organization", "name": "Eigene Korea", "alternateName": "아이겐코리아" },
   "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "..." },
   "sameAs": [
    "https://www.linkedin.com/in/eruhkim/",
    "https://scholar.google.com/citations?user=...",
    "https://orcid.org/...",
    "https://github.com/eruhkim",
-   "https://eruhkim.github.io/"
+   "https://eruhkim.github.io/",
+   "https://blog.eruhkim.net/"
   ]
  }
 }
@@ -99,6 +101,8 @@ Claude-SearchBot      ~40
 신경 쓴 부분은 `@id`다.
 
 - 한국어 홈의 `Person`도 `@id`를 똑같이 `https://eruhkim.net/#person`으로 둔다. `name`은 "김호진", `alternateName`은 "Hojin Kim"으로 언어만 바꿨다. 두 페이지가 같은 사람을 가리킨다는 게 분명해진다.
+- 회사 이름도 같은 방식이다. 영어 홈의 `worksFor`는 `name`이 "Eigene Korea", `alternateName`이 "아이겐코리아"이고, 한국어 홈은 그 반대다. "아이겐코리아 김호진"으로 묻든 "Eigene Korea Hojin Kim"으로 묻든 같은 회사로 묶인다.
+- `Person`에는 `description`도 한 줄 넣었다. 페이지 `description`은 페이지를 설명하고, 이건 사람을 설명한다. AI가 "누구냐"에 짧게 답할 때 그대로 가져다 쓰기 좋은 문장이다.
 - 영어 홈에는 `WebSite`도 하나 더 넣었다. `name`은 "Hojin Kim", `alternateName`은 "김호진"과 "eruhkim.net"이고, `publisher`는 `{"@id": "https://eruhkim.net/#person"}`으로 위의 `Person`을 가리킨다. Google 검색 결과의 사이트 이름은 이 `WebSite` 데이터를 본다.
 
 논문 페이지는 `ScholarlyArticle`로 넣었다. 저자 중 한 명은 같은 `@id`로 `Person`을 가리키고, PDF는 `encoding`의 `MediaObject`로 연결했다.
@@ -135,13 +139,13 @@ Claude-SearchBot      ~40
 | ORCID | 넣음 | 연구자 고유 ID. JSON-LD에는 `identifier`로도 넣었다 |
 | GitHub | 넣음 | 이미 공개된 계정이고 이 블로그 저장소도 여기 있다 |
 | Tech Notes(이 블로그) | 넣음 | 상단 메뉴에 이미 링크가 있다 |
-| 일상 블로그 | 뺌 | 직업 프로필과 묶을 이유가 없다 |
+| Daily Notes(일상 블로그) | 넣음 | 처음에는 직업 프로필과 묶을 이유가 없다고 뺐다. 그런데 상단 메뉴에 이미 링크가 있고 같은 사람이 쓰는 블로그라, 다시 넣었다 |
 
 `sameAs`는 한쪽만 가리키면 효과가 약하다. 상대 프로필에서도 eruhkim.net을 가리켜야 "같은 사람"이라는 게 확실해진다. 그래서 ORCID의 Websites & social links와 Scholar의 Homepage에 `https://eruhkim.net/`을 넣었다. LinkedIn의 Contact info에는 원래 들어가 있었다. 이 부분은 사이트가 아니라 각 서비스에서 직접 해야 하는 일이다.
 
-## GEO: llms.txt는 넣지 않았다
+## GEO: llms.txt는 넣어 두고 로그로 본다
 
-AI용으로 사이트 요약을 마크다운으로 적어 두는 [`/llms.txt`](https://llmstxt.org/) 제안이 있다. 만드는 데 몇 분이면 되지만, 효과가 있는지부터 로그로 확인했다.
+AI용으로 사이트 요약을 마크다운으로 적어 두는 [`/llms.txt`](https://llmstxt.org/) 제안이 있다. 넣기 전에 효과가 있는지부터 로그로 확인했다.
 
 - 36일 동안 `/llms.txt` 요청은 10건이었다. 모두 SEO 도구 봇과 일반 브라우저였다.
 - GPTBot, ClaudeBot, PerplexityBot 같은 주요 AI 크롤러의 요청은 **0건**이었다.
@@ -149,7 +153,30 @@ AI용으로 사이트 요약을 마크다운으로 적어 두는 [`/llms.txt`](h
 
 외부 자료도 비슷했다. Google은 AI 기능에 나오려고 AI용 파일을 따로 만들 필요는 없다고 안내하고, OpenAI의 크롤러 문서도 `robots.txt`만 이야기한다.
 
-이 사이트는 한 페이지짜리 정적 HTML이라 AI가 이미 본문 전체를 그대로 읽는다. llms.txt가 더해 줄 정보가 거의 없고, 관리할 파일만 하나 늘어난다. 그래서 넣지 않았다. 주요 크롤러가 요청하기 시작하면 로그에서 보일 테니 그때 넣어도 늦지 않다.
+그래서 처음에는 넣지 않으려 했다. 그런데 다시 생각해 보니 넣지 않을 이유도 딱히 없었다.
+
+- **드는 품이 거의 없다.** 정적 파일 하나라 배포 스크립트도, CloudFront도 건드릴 게 없다. 페이지가 세 개뿐이라 자주 고칠 일도 없다.
+- **본문만으로는 안 보이는 정보가 있다.** 위에서 본 것처럼 `ChatGPT-User`가 가장 많이 가져간 건 홈이 아니라 석사 논문 PDF였다. llms.txt에는 페이지 세 개와 함께 학위 논문 PDF, 외부 프로필을 한곳에 적어 두었다.
+- **요청이 생기는지는 로그로 볼 수 있다.** 지금은 0건이니, 넣은 뒤 주요 AI 크롤러가 이 파일을 읽기 시작하는지가 그대로 드러난다.
+
+내용은 짧다. 맨 위에 한 줄 요약을 두고, 아래에 링크 목록만 둔다.
+
+```markdown
+# Hojin Kim (김호진)
+
+> Hojin Kim is Head of Development at Eigene Korea (아이겐코리아), working on ...
+
+## Pages
+
+- [CV (English)](https://eruhkim.net/): experience, education, publications, ...
+- [소개 (Korean)](https://eruhkim.net/ko/): the same profile in Korean
+- [Korean EdgeWrite](https://eruhkim.net/koreanedgewrite/): unistroke Hangeul text entry ...
+
+## Theses
+
+- [Master's thesis (PDF)](https://eruhkim.net/pdf/master-kim.pdf)
+...
+```
 
 로그에서 가장 많이 긁어 간 봇은 Bytespider(ByteDance, ~2,500회)였다. AI 답변 노출과는 거의 상관이 없어서 막을 수도 있지만, 이번에는 그대로 두었다.
 
@@ -293,6 +320,71 @@ HTML은 배포하면 곧 보여야 하니 5분으로 짧게, CSS·이미지·PDF
 
 한 가지 함정이 있다. `aws s3 sync`는 바뀐 파일만 올리기 때문에, 이미 올라가 있던 파일에는 새 헤더가 붙지 않는다. 처음 한 번은 같은 조건으로 `aws s3 cp --recursive`를 돌려 전체를 다시 올렸다.
 
+## SEO: 없는 경로는 403이 아니라 404로
+
+없는 주소로 들어가면 404가 아니라 403이 나오고, 화면에는 S3의 `AccessDenied` XML이 그대로 보였다.
+
+```text
+$ curl -sIL https://eruhkim.net/no-such-page | grep -iE '^(HTTP|location)'
+HTTP/2 301
+location: /no-such-page/
+HTTP/2 403
+```
+
+S3 OAC로 버킷을 비공개로 두면 생기는 기본 동작이다. 버킷 정책이 CloudFront에 `s3:GetObject`만 주고 있으면, S3는 없는 객체에 대해 "없다"(404) 대신 "권한 없음"(403)을 돌려준다. 객체가 있는지 없는지조차 알려 주지 않는 것이다. 검색 엔진은 403을 "있지만 막힌 페이지"로 볼 수 있어서, 없는 페이지는 404로 답하는 게 맞다.
+
+흔히 쓰는 방법은 CloudFront 오류 응답에서 403을 받으면 `/404.html`을 보여 주고 상태를 404로 바꾸는 것이다. 그런데 이 사이트에서는 그렇게 할 수 없었다. 오류 응답 설정은 배포 전체에 걸리는데, 같은 배포 안에 비공개 페이지 로그인을 처리하는 Lambda가 있고, 이 Lambda는 "이 계정으로는 볼 수 없어요" 같은 안내를 403으로 돌려준다. 403을 통째로 바꾸면 이 안내까지 404 페이지로 덮인다.
+
+그래서 S3가 처음부터 404를 돌려주게 했다. 버킷 정책에 CloudFront용 `s3:ListBucket`을 하나 더 넣으면, S3는 없는 객체에 404를 돌려준다.
+
+```json
+{
+  "Sid": "AllowCloudFrontListForNotFound",
+  "Effect": "Allow",
+  "Principal": { "Service": "cloudfront.amazonaws.com" },
+  "Action": "s3:ListBucket",
+  "Resource": "arn:aws:s3:::eruhkim.net",
+  "Condition": { "StringEquals": { "AWS:SourceArn": "arn:aws:cloudfront::<계정 ID>:distribution/<배포 ID>" } }
+}
+```
+
+`Resource`가 `eruhkim.net/*`가 아니라 버킷 자체(`eruhkim.net`)라는 점에 주의해야 한다. `ListBucket`은 객체가 아니라 버킷에 거는 권한이다.
+
+목록 권한을 주면 버킷 파일 목록이 밖으로 보이지 않을까 걱정할 수 있다. 목록은 버킷 루트(`/`)를 요청해야 나오는데, 이 사이트의 CloudFront Function은 `/`로 끝나는 요청에 항상 `index.html`을 붙인다. 그래서 루트 요청이 S3에 그대로 가는 일이 없다.
+
+그다음 CloudFront 오류 응답은 **404만** `/404.html`로 바꾸게 했다. 403은 그대로 두니 로그인 안내는 영향을 받지 않는다.
+
+```text
+ErrorCode 404 → ResponsePagePath /404.html, ResponseCode 404, ErrorCachingMinTTL 300
+```
+
+`404.html`에는 `<meta name="robots" content="noindex">`를 넣고, 상단 메뉴와 영어·한국어 안내 한 줄씩만 두었다. 이제는 이렇게 나온다.
+
+```text
+$ curl -sIL https://eruhkim.net/no-such-page | grep -iE '^(HTTP|location)'
+HTTP/2 301
+location: /no-such-page/
+HTTP/2 404
+```
+
+301이 한 번 끼는 건 확장자 없는 경로에 끝 슬래시를 붙이는 규칙 때문이다. 최종 응답이 404이니 검색 엔진에는 문제가 없다.
+
+## SEO: Googlebot에 논문 PDF 열기
+
+`robots.txt`는 Googlebot에게만 `/images/`와 `/pdf/`를 막고 있었다.
+
+```diff
+ User-agent: Googlebot
+ Disallow: /images/
+-Disallow: /pdf/
+```
+
+`/pdf/`에는 학위 논문과 학회 논문 PDF가 있다. 막혀 있으니 Google 검색에도, Google Scholar에도 원문이 색인되지 않았다. 처음에는 일부러 막아 둔 것이라 그대로 두려 했지만, 로그를 다시 보니 `ChatGPT-User`가 가장 많이 가져간 게 바로 이 PDF였다. AI 답변의 출처로 쓰이는 문서를 Google에만 숨길 이유가 없어서 열었다.
+
+`/images/`는 그대로 막았다. 이메일 주소 이미지가 들어 있는 곳이라, 이미지 검색에 나올 필요가 없다.
+
+하나 알아 둘 점이 있다. Googlebot 전용 그룹(`User-agent: Googlebot`)이 있으면 Googlebot은 `User-agent: *` 그룹을 아예 보지 않는다. `*`에 `Allow: /`가 있어도 Googlebot에는 적용되지 않는다. 그래서 Googlebot 그룹에서 줄을 지워야 열린다.
+
 ## 이 블로그(Tech Notes)에도 적용했다
 
 eruhkim.net을 마치고 나서, 이 블로그도 같은 기준으로 점검했다. Astro로 만든 정적 블로그이고 GitHub Pages에서 돈다. 처음 만들 때 넣어 둔 기본은 되어 있었다.
@@ -350,23 +442,21 @@ llms.txt는 여기에도 넣지 않았다. GitHub Pages는 접속 로그를 볼 
 
 점검에서 나왔지만 일부러 그대로 둔 것도 있다.
 
-- **Googlebot의 `/pdf/` 차단**: 논문 PDF가 Google(Scholar 포함)에 색인되지 않는다. ChatGPT-User가 가장 많이 가져간 게 PDF라 아깝긴 하지만, 일부러 막아 둔 것이라 유지했다.
 - **이메일 주소를 이미지로 둔 것**: AI가 연락처를 답하지 못하지만, 스팸을 생각하면 지금이 맞다.
-- **없는 경로에 404 대신 403**: S3 OAC의 기본 동작이다.
-- **llms.txt와 Bytespider 차단**: 위에서 쓴 대로 하지 않았다.
+- **Bytespider 차단**: 위에서 쓴 대로 하지 않았다.
 
 ## 마치며
 
 결과적으로 한 일을 SEO, AEO, GEO로 나눠 보면 이렇다.
 
-- **SEO**: 제목 길이, 한국어 설명 메타, sitemap `lastmod`, 중복 URL 301, `Cache-Control`, Bing Webmaster Tools 등록
-- **AEO**: JSON-LD `ProfilePage`/`Person`/`WebSite`/`ScholarlyArticle`, 언어가 달라도 같은 `@id`
-- **GEO**: `sameAs`와 상대 프로필의 역링크, OG 카드, 로그를 보고 llms.txt는 넣지 않기
+- **SEO**: 제목 길이, 한국어 설명 메타, sitemap `lastmod`, 중복 URL 301, `Cache-Control`, 없는 경로 404, Googlebot에 `/pdf/` 열기, Bing Webmaster Tools 등록
+- **AEO**: JSON-LD `ProfilePage`/`Person`/`WebSite`/`ScholarlyArticle`, 언어가 달라도 같은 `@id`, 회사 이름의 영어·한국어 `alternateName`
+- **GEO**: `sameAs`와 상대 프로필의 역링크, OG 카드, llms.txt를 넣고 로그로 지켜보기
 - **이 블로그**: 같은 `Person` `@id`를 저자로 쓰는 `BlogPosting`, 짧은 `<title>`, OG 카드, sitemap `lastmod`와 태그 페이지 제외
 
-해 보니 AEO, GEO라고 해서 특별한 비법이 있는 건 아니었다. AI 크롤러가 HTML을 잘 읽을 수 있게 두고, "누구에 대한 페이지인지"를 구조화 데이터와 상호 링크로 분명히 하고, 나머지는 원래 SEO에서 하던 일이다. 가장 도움이 된 건 CloudFront 로그였다. 어떤 봇이 무엇을 가져가는지, ChatGPT가 실제로 어떤 페이지를 출처로 쓰는지가 그대로 보인다. "llms.txt를 넣어야 하나" 같은 질문도 남의 의견보다 내 로그로 답하는 게 빨랐다.
+해 보니 AEO, GEO라고 해서 특별한 비법이 있는 건 아니었다. AI 크롤러가 HTML을 잘 읽을 수 있게 두고, "누구에 대한 페이지인지"를 구조화 데이터와 상호 링크로 분명히 하고, 나머지는 원래 SEO에서 하던 일이다. 가장 도움이 된 건 CloudFront 로그였다. 어떤 봇이 무엇을 가져가는지, ChatGPT가 실제로 어떤 페이지를 출처로 쓰는지가 그대로 보인다. 논문 PDF를 Google에 열기로 한 것도 로그에서 `ChatGPT-User`가 가장 많이 가져간 게 PDF라는 걸 보고서였다. llms.txt처럼 효과가 불확실한 것도, 일단 넣어 두면 로그가 답을 알려 준다.
 
-구조화 데이터는 배포한 뒤 Google 리치 검색결과 테스트로 확인했다. eruhkim.net 홈은 **프로필 페이지**, 이 블로그의 글은 **글(Article)** 로 인식됐고, 둘 다 유효한 항목 1개로 오류 없이 통과했다. 다만 테스트를 통과했다고 바로 검색 결과에 나오는 건 아니다. 색인과 구조화 데이터가 반영되기까지는 며칠에서 몇 주가 걸린다. 그 뒤 Search Console과 Bing 리포트, 그리고 로그의 `ChatGPT-User` 같은 요청이 어떻게 바뀌는지 볼 생각이다.
+구조화 데이터는 배포한 뒤 Google 리치 검색결과 테스트로 확인했다. eruhkim.net 홈은 **프로필 페이지**, 이 블로그의 글은 **글(Article)** 로 인식됐고, 둘 다 유효한 항목 1개로 오류 없이 통과했다. 다만 테스트를 통과했다고 바로 검색 결과에 나오는 건 아니다. 색인과 구조화 데이터가 반영되기까지는 며칠에서 몇 주가 걸린다. 그 뒤 Search Console과 Bing 리포트, 로그의 `ChatGPT-User` 같은 요청, 그리고 `/llms.txt`를 읽어 가는 봇이 생기는지 볼 생각이다.
 
 ## 참고
 
@@ -379,6 +469,8 @@ llms.txt는 여기에도 넣지 않았다. GitHub Pages는 접속 로그를 볼 
 - [The Open Graph protocol](https://ogp.me/)
 - [Overview of OpenAI Crawlers](https://platform.openai.com/docs/bots)
 - [The /llms.txt file](https://llmstxt.org/)
+- [Restricting access to an Amazon S3 origin - Amazon CloudFront 개발자 안내서](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+- [How Google interprets the robots.txt specification - Google Search Central](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)
 - [Testing functions - Amazon CloudFront 개발자 안내서](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/test-function.html)
 - [리치 검색결과 테스트 - Google](https://search.google.com/test/rich-results)
 - [Bing Webmaster Tools](https://www.bing.com/webmasters)
