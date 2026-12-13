@@ -456,7 +456,18 @@ llms.txt는 여기에도 넣지 않았다. GitHub Pages는 접속 로그를 볼 
 
 해 보니 AEO, GEO라고 해서 특별한 비법이 있는 건 아니었다. AI 크롤러가 HTML을 잘 읽을 수 있게 두고, "누구에 대한 페이지인지"를 구조화 데이터와 상호 링크로 분명히 하고, 나머지는 원래 SEO에서 하던 일이다. 가장 도움이 된 건 CloudFront 로그였다. 어떤 봇이 무엇을 가져가는지, ChatGPT가 실제로 어떤 페이지를 출처로 쓰는지가 그대로 보인다. 논문 PDF를 Google에 열기로 한 것도 로그에서 `ChatGPT-User`가 가장 많이 가져간 게 PDF라는 걸 보고서였다. llms.txt처럼 효과가 불확실한 것도, 일단 넣어 두면 로그가 답을 알려 준다.
 
-구조화 데이터는 배포한 뒤 Google 리치 검색결과 테스트로 확인했다. eruhkim.net 홈은 **프로필 페이지**, 이 블로그의 글은 **글(Article)** 로 인식됐고, 둘 다 유효한 항목 1개로 오류 없이 통과했다. 다만 테스트를 통과했다고 바로 검색 결과에 나오는 건 아니다. 색인과 구조화 데이터가 반영되기까지는 며칠에서 몇 주가 걸린다. 그 뒤 Search Console과 Bing 리포트, 로그의 `ChatGPT-User` 같은 요청, 그리고 `/llms.txt`를 읽어 가는 봇이 생기는지 볼 생각이다.
+구조화 데이터는 배포한 뒤 Google 리치 검색결과 테스트로 확인했다. `Person`에 `description`과 회사 이름 `alternateName`을 더하고 404 설정까지 마친 뒤에 한 번 더 돌렸다.
+
+| 페이지 | 인식된 유형 | 결과 |
+| --- | --- | --- |
+| eruhkim.net 영어 홈 (`/`) | 프로필 페이지 | 유효한 항목 1개 |
+| eruhkim.net 한국어 홈 (`/ko/`) | 프로필 페이지 | 유효한 항목 1개 |
+| Korean EdgeWrite (`/koreanedgewrite/`) | 글(Article) | 유효한 항목 1개 |
+| 이 블로그의 글 | 글(Article) | 유효한 항목 1개 |
+
+모두 오류나 경고 없이 통과했다. 영어 홈은 상세 결과에서 새로 넣은 `Person`의 `description`, `worksFor`의 `alternateName`("아이겐코리아"), `sameAs`의 Daily Notes 주소, 12월 13일로 바꾼 `dateModified`까지 그대로 읽힌 것을 확인했다. `ScholarlyArticle`로 넣은 논문 페이지는 Google 리치 결과 분류에서 "글"로 잡힌다.
+
+다만 테스트를 통과했다고 바로 검색 결과에 나오는 건 아니다. 색인과 구조화 데이터가 반영되기까지는 며칠에서 몇 주가 걸린다. 그 뒤 Search Console과 Bing 리포트, 로그의 `ChatGPT-User` 같은 요청, 그리고 `/llms.txt`를 읽어 가는 봇이 생기는지 볼 생각이다.
 
 ## 참고
 
