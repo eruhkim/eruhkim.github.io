@@ -121,3 +121,11 @@ Viewer protocol policy를 "Redirect HTTP to HTTPS"로 두면, CloudFront는 Func
 - CloudFront Functions 요금은 호출 100만 건당 $0.10이라, 개인 사이트에서는 사실상 무료다.
 
 같은 계정의 다른 사이트에는 도메인을 하드코딩하지 않고 `host.indexOf('www.') === 0`으로 검사하는 범용 버전을 따로 만들어 붙였다. 사이트가 여러 개라면 그 방식이 관리하기 편하다.
+
+## 참고
+
+- [Customize at the edge with CloudFront Functions - Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-functions.html)
+- [CloudFront Functions event structure - Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/functions-event-structure.html)
+- [Specify a default root object - Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html)
+- [Restrict access to an Amazon S3 origin - Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html)
+- [Website endpoints - Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html)

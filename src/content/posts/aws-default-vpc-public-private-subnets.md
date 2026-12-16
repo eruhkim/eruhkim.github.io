@@ -78,3 +78,13 @@ EC2를 만들 때 VPC를 따로 고르지 않으면 이 기본 VPC에 들어간�
 - 퍼블릭·프라이빗은 서브넷 설정이 아니라 라우트 테이블이 정한다. 앱·DB 서브넷은 AWS 기능이 아니라 설계 관례다.
 - 지금은 콘솔의 "VPC 등" 옵션이 퍼블릭·프라이빗 서브넷 구성을 처음부터 보여 준다.
 - 운영 서비스라면 기본 VPC를 그대로 쓰기보다 용도별로 서브넷을 나눈 VPC를 따로 만드는 게 좋다. DB가 인터넷에서 닿는 서브넷에 있을 이유는 없다.
+
+## 참고
+
+- [Introducing Amazon Virtual Private Cloud (VPC) - AWS News Blog (2009년 8월)](https://aws.amazon.com/blogs/aws/introducing-amazon-virtual-private-cloud-vpc/)
+- [A New Approach to Amazon EC2 Networking - AWS News Blog (2011년 3월)](https://aws.amazon.com/blogs/aws/new-approach-amazon-ec2-networking/)
+- [Virtual Private Clouds for Everyone! - AWS News Blog (2013년 3월)](https://aws.amazon.com/blogs/aws/amazon-ec2-update-virtual-private-clouds-for-everyone/)
+- [EC2-Classic Networking is Retiring - AWS News Blog](https://aws.amazon.com/blogs/aws/ec2-classic-is-retiring-heres-how-to-prepare/)
+- [Work with your default VPC and default subnets - Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/work-with-default-vpc.html)
+- [Subnets for your VPC - Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)
+- [Working with a DB instance in a VPC - Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)

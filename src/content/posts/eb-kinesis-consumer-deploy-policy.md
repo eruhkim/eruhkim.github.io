@@ -152,3 +152,14 @@ AllAtOnce로 배포하면 앱이 멈추면서 정상 종료 로그가 남는다(
 - Immutable 배포는 웹 서버에는 안전하지만, **KCL 컨슈머에는 워커 두 개 + lease 만료 대기**를 만든다. 인스턴스가 하나뿐인 컨슈머에서는 1분 넘게 처리가 멈췄다.
 - 컨슈머는 AllAtOnce로 배포하고, 앱이 멈출 때 KCL 정상 종료가 **실제로** 되게 만들자. `startGracefulShutdown()`, checkpoint 전에 KPL flush, systemd `KillMode=mixed`와 종료 순서까지 챙겨야 한다.
 - EB 관리형 플랫폼 업데이트는 배포 정책과 상관없이 Immutable이다. 이 경로의 공백은 피하기 어려우니, 유지 관리 시간과 멱등 처리로 대비한다.
+
+## 참고
+
+- [Deployment policies and settings - AWS Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html)
+- [Managed platform updates - AWS Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-platform-update-managed.html)
+- [Platform hooks - AWS Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-linux-extend.hooks.html)
+- [KCL concepts - Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/kcl-concepts.html)
+- [Migrate from KCL 2.x to KCL 3.x (shutdownRequested 구현) - Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/kcl-migration-from-2-3.html)
+- [Customizing the Nature of a Bean (SmartLifecycle) - Spring Framework](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html)
+- [systemd.kill (KillMode) - systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html)
+- [systemd.unit (Before, After) - systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html)

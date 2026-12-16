@@ -67,3 +67,10 @@ Authy에는 등록된 계정을 내보내는 기능이 없다. 그래서 옮기�
 - macOS 15부터 암호 앱이 인증 코드를 저장하고, Safari와 Chrome(iCloud 암호 확장)에서 코드 칸을 자동으로 채워 준다.
 - Authy는 내보내기가 없으니 서비스마다 다시 등록해야 한다. 여러 장치를 등록할 수 있는 서비스라면 새 장치를 먼저 추가하고 옛 장치를 지운다.
 - 비밀번호와 코드를 한 곳에 두는 만큼 Apple 계정 보안을 단단히 해 둔다.
+
+## 참고
+
+- [Mac에서 확인 코드 자동으로 입력하기 - Apple 암호 사용 설명서](https://support.apple.com/ko-kr/guide/passwords/mchl873a6e72/mac)
+- [Google Authenticator now supports Google Account synchronization - Google Online Security Blog](https://security.googleblog.com/2023/04/google-authenticator-now-supports.html)
+- [Security Alert: Update to the Authy Android and iOS App - Twilio](https://www.twilio.com/en-us/changelog/Security_Alert_Authy_App_Android_iOS)
+- [AWS Multi-factor authentication in IAM - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html)

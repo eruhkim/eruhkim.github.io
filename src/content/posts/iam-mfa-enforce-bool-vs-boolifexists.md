@@ -167,3 +167,11 @@ MFA가 없는 사용자는 이렇게 된다.
 - 문서 권장은 `BoolIfExists`다. 액세스 키를 당장 없앨 수 없다면 `Bool`로 콘솔부터 막고, 액세스 키는 따로 줄여 나가는 게 현실적인 순서였다.
 - 콘솔에서 MFA를 스스로 등록하게 하려면, 등록 API뿐 아니라 보안 자격 증명 화면이 읽는 목록 API까지 열어야 한다.
 - MFA를 등록한 뒤에는 다시 로그인해야 적용된다.
+
+## 참고
+
+- [AWS global condition context keys (aws:MultiFactorAuthPresent) - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthpresent)
+- [IAM JSON policy elements: Condition operators (Bool, IfExists) - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html)
+- [IAM JSON policy elements: NotAction - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html)
+- [MFA와 자격 증명 자가 관리 정책 예시 - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html)
+- [IAM tutorial: Permit users to manage their credentials and MFA settings - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_users-self-manage-mfa-and-creds.html)
