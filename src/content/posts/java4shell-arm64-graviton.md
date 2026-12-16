@@ -68,3 +68,10 @@ x86-64에서 AVX-512 VBMI CPU를 쓰는 서버였다면 Corretto 저장소에서
 - CVE-2026-114938(Java4Shell)은 JIT의 Base64 인트린직 중 **x86-64 AVX-512 VBMI 경로**에 있는 문제로 분석됐다. arm64(Graviton) JVM은 해당이 없다.
 - Java 버전으로는 영향 범위였지만, JVM이 전부 arm64 위에서 돌고 있어 실제 영향은 없었다. 그래서 수동 패치 대신 정식 플랫폼·이미지 업데이트를 기다렸다.
 - `-XX:UseAVX=2` 같은 x86 전용 우회 옵션은 arm64에서 JVM을 띄우지 못하게 만든다. 우회 옵션도 아키텍처를 보고 넣는다.
+
+## 참고
+
+- [OpenJDK Vulnerability Advisory: 2026/11/17](https://openjdk.org/groups/vulnerability/advisories/2026-11-17)
+- [Oracle Critical Security Patch Update Advisory - November 2026](https://www.oracle.com/security-alerts/cspunov2026.html)
+- [OpenJDK Base64 Vulnerability - Java4Shell (CVE-2026-114938) - Sophos](https://www.sophos.com/en-us/security-advisories/sophos-sa-20261118-java4shell)
+- [Java4Shell (CVE-2026-114938) FAQ - Tenable](https://www.tenable.com/blog/java4shell-cve-2026-114938-frequently-asked-questions-about-openjdk-rce-vulnerability)

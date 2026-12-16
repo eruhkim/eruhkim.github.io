@@ -174,3 +174,11 @@ LAMBDA 인수 이름은 `A1`처럼 셀 주소로 읽히는 이름이면 오류�
 - 펼쳐질 자리에 값이 있으면 `#REF!`다. 메모는 다른 열에 쓴다.
 - ARRAYFORMULA 안에서 `OR`/`AND`는 행별로 동작하지 않는다. `+`/`*`로 바꾼다. 행마다 복사한 수식을 바꿀 때는 아래 수식부터 지운다.
 - `MAP(범위…, LAMBDA(…))`는 행마다 값 하나로 계산하니 `OR`/`AND`를 그대로 쓸 수 있고 읽기 쉽다. 대신 빈 행까지 함수를 부른다.
+
+## 참고
+
+- [ARRAYFORMULA - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/3093275)
+- [LAMBDA function - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/12508718)
+- [MAP function - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/12568985)
+- [Create & use named functions - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/12504534)
+- [Array Formulas without Ctrl-Shift-Enter - Google Drive Blog (2007년 7월)](https://drive.googleblog.com/2007/07/array-formulas-without-ctrl-shift-enter.html)

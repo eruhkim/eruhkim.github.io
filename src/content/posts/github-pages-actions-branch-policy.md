@@ -123,3 +123,9 @@ gh run rerun <run-id> --failed
 - deploy job이 **스텝 0개로 실패**하고 로그도 없다면, 러너에서 실행되기 전에 막힌 것이다. 원인은 로그가 아니라 job annotation에서 찾아야 한다.
 - `github-pages` 환경에는 배포 브랜치 규칙이 있고, 기본 브랜치를 바꿔도 이 규칙은 따라 바뀌지 않는다.
 - `master`에서 `main`으로 옮기면서 Pages 방식도 함께 바꾼다면, 기본 브랜치를 먼저 바꾸는 게 안전하다.
+
+## 참고
+
+- [Configuring a publishing source for your GitHub Pages site - GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- [Deployments and environments - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+- [REST API endpoints for deployment branch policies - GitHub Docs](https://docs.github.com/en/rest/deployments/branch-policies)

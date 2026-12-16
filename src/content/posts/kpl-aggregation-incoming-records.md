@@ -68,3 +68,11 @@ N-1대: (N-1) × S × 600 /분
 - KPL aggregation을 쓰면 `IncomingRecords`는 사용자 레코드 수가 아니라 묶음 수다.
 - 트래픽이 많지 않으면 묶음 수는 대략 `인스턴스 수 × 샤드 수 × (1초 / RecordMaxBufferedTime)`을 따라간다. 그래서 서버 수를 바꾸면 레코드 수가 같이 바뀐다.
 - 유실을 확인하려면 `IncomingBytes`나 KPL의 `UserRecordsPut`, 애플리케이션 카운터를 봐야 한다. `IncomingRecords`로 알람을 걸어 두면 이번처럼 서버 대수만 바꿔도 울릴 수 있다.
+
+## 참고
+
+- [KPL key concepts - Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html)
+- [KPL 기본 설정값 (default_config.properties) - awslabs/amazon-kinesis-producer](https://github.com/awslabs/amazon-kinesis-producer/blob/master/java/amazon-kinesis-producer-sample/default_config.properties)
+- [Monitor the Kinesis Producer Library with Amazon CloudWatch](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-kpl.html)
+- [Monitor the Amazon Kinesis Data Streams service with Amazon CloudWatch](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html)
+- [Quotas and limits - Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html)

@@ -65,3 +65,8 @@ padding과 border는 같은 CSS이니 차이는 **줄 높이**에서 나온다. 
 - `line-height`는 상속된다. 정하지 않은 컴포넌트는 붙는 페이지의 `body` 값을 따라간다.
 - 기본값 `normal`은 글꼴에 따라 달라지는 값이라, 같은 CSS여도 페이지마다 높이가 달라질 수 있다.
 - 여러 사이트나 남의 페이지(블로그 스킨, 위젯 등)에 붙일 컴포넌트라면, 높이에 영향을 주는 `line-height`와 `font-family`, `font-size`는 컴포넌트 안에서 직접 정해 두는 게 안전하다.
+
+## 참고
+
+- [line-height - MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height)
+- [Line Spacing: the line-height property - CSS Inline Layout Module Level 3 (W3C)](https://www.w3.org/TR/css-inline-3/#line-height-property)

@@ -115,3 +115,13 @@ EKS를 뺀 나머지는 지금 계정에서 실제로 쓰는 것들이고, 모�
 - 서비스는 EC2·Beanstalk·Lambda·ECS·CodeBuild·Step Functions 모두 실행 역할로 돈다. 비밀은 Secrets Manager, 서버 접속은 SSM, 메일은 SMTP 대신 SES API.
 - 키를 없애면 로그인이 마지막 관문이다. 루트는 보안 키를 쓰고, IAM 사용자를 패스키로 옮기는 게 다음 숙제다.
 - 남은 숙제는 0개를 유지하는 것: 키 생성 차단, 생성 알림, 주기 점검.
+
+## 참고
+
+- [Security best practices in IAM - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+- [Login for AWS local development using console credentials (aws login) - AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html)
+- [Configure the Instance Metadata Service options (IMDSv2) - Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)
+- [AWS Systems Manager Session Manager - AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html)
+- [AWS Multi-factor authentication in IAM (패스키, 보안 키) - AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html)
+- [Configuring OpenID Connect in Amazon Web Services - GitHub Docs](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+- [What is AWS Identity and Access Management Roles Anywhere?](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html)

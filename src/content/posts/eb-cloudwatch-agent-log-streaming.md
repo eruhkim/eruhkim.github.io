@@ -157,3 +157,11 @@ aws ssm update-association --association-id "$id" \
 - EB도 배포할 때 다시 `fetch-config`를 하므로, 내 설정은 주기적으로 확인해서 되살려야 한다. 이미 맞으면 재시작하지 않게 한다.
 - **새 인스턴스에서는 SSM association의 첫 실행과 EB 첫 배포가 겹친다.** 같은 에이전트를 동시에 재시작하면 EB 배포가 실패한다. `/var/app/current`와 `platform-engine` 프로세스로 EB가 쉬고 있는지 보고 나서 건드린다.
 - `update-association`에는 이름을 포함해 모든 항목을 다시 넘긴다.
+
+## 참고
+
+- [Using Elastic Beanstalk with Amazon CloudWatch Logs - AWS Elastic Beanstalk](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.cloudwatchlogs.html)
+- [Create the CloudWatch agent configuration file (fetch-config, append-config) - Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/create-cloudwatch-agent-configuration-file.html)
+- [Manually create or edit the CloudWatch agent configuration file - Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html)
+- [Understanding how State Manager works - AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/state-manager-about.html)
+- [update-association - AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/ssm/update-association.html)

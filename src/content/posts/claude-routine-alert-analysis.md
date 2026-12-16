@@ -166,3 +166,12 @@ def r_report(p):
 - 세션에 AWS 키를 주는 대신 **읽기 전용 조사 API**를 두고, 토큰은 **network secret(Bearer, 정확한 호스트)**으로 넘기면 세션 안에 비밀이 남지 않는다.
 - 결과 보고도 같은 API의 쓰기 경로 하나로 받으면, 세션이 웹훅 URL을 몰라도 되고 메시지 모양도 고정된다.
 - 프롬프트에는 쓸 도구, 확인됨과 추정의 구분, "고치지 말 것"을 분명히 적어 둔다.
+
+## 참고
+
+- [Automate work with scheduled tasks - Claude Code Docs](https://code.claude.com/docs/en/routines)
+- [Trigger a routine through the API - Claude Platform Docs](https://platform.claude.com/docs/en/api/claude-code/routines-fire)
+- [Configure cloud environments (환경 변수, network secret) - Claude Code Docs](https://code.claude.com/docs/en/cloud-environments)
+- [Throttle requests to your HTTP APIs - Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html)
+- [Sending messages using incoming webhooks - Slack](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks)
+- [Section block - Slack](https://docs.slack.dev/reference/block-kit/blocks/section-block)

@@ -93,3 +93,10 @@ zone 생성 시점을 기준으로 시간순으로 보면 이렇다.
 - private zone을 VPC에 연결하는 순간부터 그 이름은 zone이 답한다. 레코드가 아직 없으면 "레코드 없음"이 답이다.
 - 이 부정 응답은 SOA 기준으로 캐시되고, Route 53 기본값이면 최대 900초다. 리졸버 캐시를 비울 방법은 없다.
 - 이미 호출 중인 이름을 private zone으로 덮어쓸 때는, 연결 순간에 레코드가 있도록 만들거나 호출하는 쪽에 우회로를 먼저 넣어야 한다.
+
+## 참고
+
+- [Considerations when working with a private hosted zone - Amazon Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html)
+- [NS and SOA records that Amazon Route 53 creates - Amazon Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html)
+- [RFC 2308: Negative Caching of DNS Queries (DNS NCACHE)](https://www.rfc-editor.org/rfc/rfc2308)
+- [Use an Application Load Balancer as a target of a Network Load Balancer - Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/application-load-balancer-target.html)
