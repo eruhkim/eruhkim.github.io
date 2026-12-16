@@ -74,7 +74,7 @@ G열은 조금 더 길다.
 
 마지막 부분 덕분에 시트를 열면 오늘 행에 지금 상태가 보인다. `TODAY()`와 `NOW()`는 범위가 아니라 값 하나지만, ARRAYFORMULA 안에서는 범위의 행마다 같은 값으로 비교된다.
 
-`NOW()`는 시트가 다시 계산될 때만 바뀐다. 기본값은 시트를 편집할 때이고, **파일 > 설정 > 계산**에서 "변경 시 및 매분"으로 바꾸면 열어 둔 동안에도 1분마다 갱신된다.
+`NOW()`는 시트가 다시 계산될 때만 바뀐다. **파일 > 설정 > 계산**의 계산 모드는 "자동"과 "수동" 두 가지다([도움말](https://support.google.com/docs/answer/58515)). "자동"이면 시트에서 무언가를 바꿀 때 다시 계산되고, "수동"이면 직접 계산을 눌러야 바뀐다. 1분마다 갱신하는 설정은 없으니, "근무 중"이 "야근 중"으로 바뀌는 것도 기준 시각이 지난 뒤 시트가 다시 계산될 때다.
 
 ## 함정: 펼쳐질 자리에 값이 있으면 #REF!
 
@@ -170,7 +170,7 @@ LAMBDA 인수 이름은 `A1`처럼 셀 주소로 읽히는 이름이면 오류�
 - `ARRAYFORMULA`는 범위를 넣고 범위로 결과를 받는다. 2행에 하나만 두면 열 전체가 채워진다.
 - 끝 행을 적지 않은 범위(`B2:B`)는 시트 끝까지 가니, `IF(범위="", "", …)`로 빈 행을 빈칸으로 돌려준다.
 - 시각에 시간을 더해 자정을 넘으면 `MOD(…, 1)`로 되돌릴 수 있지만, 날짜가 사라지니 비교에 쓸 때는 조심한다.
-- `TODAY()`/`NOW()`를 넣으면 오늘 행에 "근무 중" 같은 실시간 상태를 보여 줄 수 있다. 계산 설정을 "매분"으로 하면 열어 둔 동안 갱신된다.
+- `TODAY()`/`NOW()`를 넣으면 오늘 행에 "근무 중" 같은 지금 상태를 보여 줄 수 있다. 다만 시계처럼 저절로 바뀌지는 않고, 시트가 다시 계산될 때 갱신된다.
 - 펼쳐질 자리에 값이 있으면 `#REF!`다. 메모는 다른 열에 쓴다.
 - ARRAYFORMULA 안에서 `OR`/`AND`는 행별로 동작하지 않는다. `+`/`*`로 바꾼다. 행마다 복사한 수식을 바꿀 때는 아래 수식부터 지운다.
 - `MAP(범위…, LAMBDA(…))`는 행마다 값 하나로 계산하니 `OR`/`AND`를 그대로 쓸 수 있고 읽기 쉽다. 대신 빈 행까지 함수를 부른다.
@@ -181,4 +181,5 @@ LAMBDA 인수 이름은 `A1`처럼 셀 주소로 읽히는 이름이면 오류�
 - [LAMBDA function - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/12508718)
 - [MAP function - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/12568985)
 - [Create & use named functions - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/12504534)
+- [Set a spreadsheet's location & calculation settings - Google Docs 편집기 고객센터](https://support.google.com/docs/answer/58515)
 - [Array Formulas without Ctrl-Shift-Enter - Google Drive Blog (2007년 7월)](https://drive.googleblog.com/2007/07/array-formulas-without-ctrl-shift-enter.html)
