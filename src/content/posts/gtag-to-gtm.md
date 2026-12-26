@@ -1,5 +1,5 @@
 ---
-title: 내 사이트들의 분석 코드를 gtag.js에서 GTM으로 옮겼다
+title: gtag.js에서 Google 태그 관리자(GTM)로 옮기기
 description: 정적 HTML 사이트와 서버에서 HTML을 만드는 사이트의 gtag.js 스니펫을 Google Tag Manager 컨테이너로 바꿨다. 여러 사이트의 태그를 한 곳에서 관리하려는 것이다. 무엇을 지우고 무엇을 넣었는지, 그리고 GA4 태그를 컨테이너 안에 옮겨 두지 않으면 측정이 끊기고 둘 다 남기면 두 번 세는 문제를 정리했다.
 pubDate: 2026-12-21
 tags: [google-tag-manager, google-analytics, gtag]

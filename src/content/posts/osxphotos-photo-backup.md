@@ -1,5 +1,5 @@
 ---
-title: 사진 보관함을 외장 HDD와 S3 Deep Archive에 백업하기 – osxphotos와 launchd
+title: macOS 사진 보관함 백업 – osxphotos로 외장 HDD와 S3 Glacier Deep Archive에
 description: iCloud 사진에만 20년 치 사진을 맡겨 두기가 불안해서, osxphotos로 사진 보관함을 외장 HDD에 연/월 폴더로 내보내고 S3 Glacier Deep Archive에 한 번 더 올리게 했다. 바뀐 것만 내보내는 --update, iCloud에만 있는 원본을 받아 오는 --download-missing, launchd에서 전체 디스크 접근 권한 문제를 푼 방법, Deep Archive에 올릴 때 피해야 할 파일까지 정리했다.
 pubDate: 2026-12-25
 tags: [macos, photos, osxphotos, aws, s3, backup]

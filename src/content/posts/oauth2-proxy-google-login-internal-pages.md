@@ -1,5 +1,5 @@
 ---
-title: 사내용 페이지를 밖에서 보여 줘야 할 때 – IP 제한과 기본 인증 대신 회사 구글 계정 로그인
+title: oauth2-proxy로 사내 페이지에 구글 계정 로그인 붙이기 – IP 제한·기본 인증 대신
 description: 사무실 IP에서만 열리는 데모 페이지를 고객사에서 보여 줘야 하는데, 핫스팟이나 고객사 와이파이는 IP가 계속 바뀐다. 프로젝트마다 기본 인증 아이디와 비밀번호를 만들어 관리하는 대신, nginx와 oauth2-proxy로 회사 도메인 구글 계정 로그인을 앞에 세웠다. 앱은 고치지 않았다.
 pubDate: 2026-12-28
 tags: [nginx, oauth2-proxy, google-cloud, oauth, security]

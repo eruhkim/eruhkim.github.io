@@ -1,5 +1,5 @@
 ---
-title: Authy에서 Apple 암호 앱으로 MFA를 옮겼다 – 폰을 꺼내지 않고 인증 코드 자동 완성
+title: Authy에서 Apple 암호 앱으로 OTP 옮기기 – 인증 코드 자동 완성
 description: 백업과 여러 기기 지원 때문에 Google Authenticator에서 Authy로 옮겼지만, 보안 사고가 나고 데스크톱 앱이 끝나고, Apple Silicon Mac에서 돌리던 iOS 앱마저 쓸 수 없게 되면서 MFA 코드를 볼 때마다 폰을 꺼내야 했다. Apple 암호(Passwords) 앱이 인증 코드를 지원하고, Safari와 Chrome 확장에서 코드 입력 칸을 자동으로 채워 주는 걸 알고 옮겼다.
 pubDate: 2026-11-20
 tags: [mfa, totp, macos, apple-passwords, authy]

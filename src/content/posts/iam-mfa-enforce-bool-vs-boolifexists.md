@@ -1,5 +1,5 @@
 ---
-title: IAM 그룹에 MFA 강제하기 – Bool과 BoolIfExists 사이에서 고른 것
+title: IAM MFA 강제 정책, Bool과 BoolIfExists 차이와 선택
 description: MFA 없는 콘솔 세션을 막는 IAM 정책을 그룹에 붙였다. 문서는 BoolIfExists를 권하지만, 매일 쓰는 액세스 키가 있어서 Bool을 골랐다. 두 연산자가 어떻게 다르게 동작하는지, 그리고 콘솔에서 MFA 등록 화면을 열려면 무엇까지 허용해야 하는지 정리했다.
 pubDate: 2026-11-25
 tags: [aws, iam, mfa, security]
