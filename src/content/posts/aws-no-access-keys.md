@@ -1,5 +1,5 @@
 ---
-title: 액세스 키가 하나도 없는 AWS 계정 – 사람은 aws login, 서비스는 IAM 역할
+title: AWS 액세스 키 없이 쓰기 – 사람은 aws login, 서비스는 IAM 역할
 description: AWS 보안 사고의 흔한 출발점은 유출된 액세스 키다. AI로 피싱이 정교해지고 AI 도구가 내 PC의 파일을 읽는 지금은 "키를 잘 지키자"보다 "지킬 키를 없애자"가 맞다. 지금 쓰는 AWS 계정은 사람도 서비스도 장기 액세스 키가 0개다. 사람은 aws login, 서비스는 실행 역할로 어떻게 바꿨는지, 그리고 아직 남은 숙제까지 정리했다.
 pubDate: 2026-11-27
 tags: [aws, iam, security, aws-login]

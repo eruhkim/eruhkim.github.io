@@ -1,5 +1,5 @@
 ---
-title: re:Invent 2026에서 내가 챙겨 본 발표들 – 에이전트 얘기 말고, 지금 운영 중인 것에 닿는 것만
+title: "re:Invent 2026 발표 정리 – 운영 중인 서비스에 닿는 것만"
 description: re:Invent 2026은 온통 AI 에이전트 이야기였다. 그 사이에서 지금 직접 운영하는 Kinesis 컨슈머, CloudFront Function, Route 53 private zone, 액세스 키 없는 IAM, CloudWatch에 바로 닿는 발표만 골라 봤다. 대부분은 키노트가 아니라 그 직전 몇 주 사이에 조용히 나왔다.
 pubDate: 2026-12-09
 tags: [aws, reinvent, kinesis, cloudfront, route53, iam, cloudwatch]

@@ -1,5 +1,5 @@
 ---
-title: AWS에 가입했는데 내가 알던 AWS가 아니다 – Sign up for AWS (new)와 (advanced)의 차이
+title: Sign up for AWS (new)와 (advanced) 차이 – new에는 루트 사용자가 없다
 description: AWS 가입 방식이 new와 advanced 두 가지로 나뉘었다. 별생각 없이 기본값(new)으로 가입했더니 리전 메뉴도, 루트 사용자도 없는 전혀 다른 AWS가 나왔다. 두 방식이 무엇이 다른지, 이미 new로 가입했다면 어떻게 되는지 정리했다.
 pubDate: 2026-11-30
 tags: [aws, account, iam, builder-id]
