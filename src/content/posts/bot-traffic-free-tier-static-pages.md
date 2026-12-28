@@ -3,7 +3,6 @@ title: 봇 때문에 무료 한도를 넘지 않으려면 – Vercel·Cloudflare
 description: 바이브 코딩으로 만든 서비스를 검색 엔진에 등록하면 사람보다 봇이 먼저, 더 많이 온다. 요청마다 Worker와 DB를 부르는 구조라면 그 방문이 그대로 무료 한도를 쓴다. Vercel, Netlify, Cloudflare, Supabase, Neon, Firebase 등의 무료 한도를 한데 모으고, 공개 페이지를 정적으로 만들고, 없는 주소로 온 봇이 Worker를 깨우지 않게 하고, robots.txt와 WAF로 봇을 나눠 다루는 방법을 정리했다.
 pubDate: 2026-12-30
 tags: [cloudflare, vercel, supabase, free-tier, bot, robots-txt, seo]
-draft: true
 ---
 
 요새는 바이브 코딩으로 서비스를 만들어 바로 배포하는 일이 많다. 서버는 Vercel이나 Cloudflare Workers, DB는 Supabase를 쓰면 모두 무료로 시작할 수 있다.
