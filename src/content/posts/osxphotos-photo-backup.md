@@ -3,7 +3,6 @@ title: macOS 사진 보관함 백업 – osxphotos로 외장 HDD와 S3 Glacier D
 description: iCloud 사진에만 20년 치 사진을 맡겨 두기가 불안해서, osxphotos로 사진 보관함을 외장 HDD에 연/월 폴더로 내보내고 S3 Glacier Deep Archive에 한 번 더 올리게 했다. 바뀐 것만 내보내는 --update, iCloud에만 있는 원본을 받아 오는 --download-missing, launchd에서 전체 디스크 접근 권한 문제를 푼 방법, Deep Archive에 올릴 때 피해야 할 파일까지 정리했다.
 pubDate: 2027-01-01
 tags: [macos, photos, osxphotos, aws, s3, backup]
-draft: true
 ---
 
 사진은 전부 Mac의 사진 앱과 iCloud 사진에 있다. 2003년부터 쌓인 사진과 동영상이 13만 장이 넘는다. iCloud가 동기화는 해 주지만, 동기화는 백업이 아니다. 실수로 지우면 지운 것도 그대로 동기화되고, 계정에 문제가 생기면 한꺼번에 못 쓰게 된다.
@@ -186,7 +185,7 @@ do shell script "/bin/bash /Users/me/photo-backup/backup.sh"
 
 첫 백업만 넘기면 금방 끝날 줄 알았는데, 바뀐 것만 내보내는 날에도 대개 2시간에서 5시간이 걸린다. 하루를 넘긴 날도 두 번 있었다. 12월 24일과 26일에 시작한 백업은 25시간 안팎으로 돌았고, 그래서 25일과 27일에는 새 백업이 없었다. 왜 오래 걸렸는지는 아직 찾지 못했다.
 
-그래도 실패하거나 S3 업로드를 건너뛴 날은 없었다. 하루 밀려도 다음 백업이 그동안 바뀐 것을 한꺼번에 처리하니 빠지는 사진은 없다.
+그래도 실패하거나 S3 업로드를 건너뛴 날은 없었다. 하루 밀려도 다음 백업이 그동안 바뀐 것을 한꺼번에 처리하니, 밀렸다는 이유로 빠지는 사진은 없다.
 
 ## 정리
 
